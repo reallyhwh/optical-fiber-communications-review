@@ -1,0 +1,140 @@
+/* Optical Fiber Communications Review — shared study theme */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f7faff;
+  --ink: #17263c;
+  --muted: #64748b;
+  --line: #dce5f0;
+  --blue: #2767b1;
+  --blue-soft: #eaf3ff;
+  --teal: #087e83;
+  --teal-soft: #e8f7f6;
+  --amber: #946200;
+  --amber-soft: #fff7e5;
+  --shadow: 0 10px 28px rgba(28, 55, 90, .07);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.72 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header {
+  background: linear-gradient(120deg, #edf5ff, #f8fbff 58%, #eaf7f7);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner, main, .footer-inner {
+  width: min(1080px, calc(100% - 36px));
+  margin: 0 auto;
+}
+.header-inner { padding: 34px 0 26px; }
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+h1 { margin: 7px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
+h2 { margin: 38px 0 14px; font-size: 24px; line-height: 1.35; }
+h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+p { margin: 8px 0 12px; }
+.lead { max-width: 760px; margin: 0; color: #42546d; font-size: 17px; }
+.top-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.top-nav a, .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border: 1px solid #cbd9e9; border-radius: 999px;
+  background: rgba(255,255,255,.78); color: #315577; font-size: 13px; font-weight: 650;
+}
+main { padding: 26px 0 56px; }
+.panel, .card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.panel { padding: 22px; margin: 18px 0; }
+.card { padding: 19px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.chapter-card { display: flex; flex-direction: column; min-height: 170px; }
+.chapter-card p { color: var(--muted); font-size: 14px; }
+.chapter-card .card-link { margin-top: auto; font-weight: 700; }
+.status { align-self: flex-start; margin-bottom: 8px; }
+.status.current { color: var(--teal); background: var(--teal-soft); border-color: #bde6e2; }
+.status.pending { color: var(--muted); background: #f5f7fa; }
+.status.done { color: #27633d; background: #edf8f0; border-color: #c8e8d0; }
+.callout {
+  padding: 15px 17px; border-left: 4px solid var(--blue);
+  background: var(--blue-soft); border-radius: 0 12px 12px 0; margin: 16px 0;
+}
+.callout.warning { border-color: #d59a22; background: var(--amber-soft); }
+.callout.success { border-color: #15918a; background: var(--teal-soft); }
+.muted, .small { color: var(--muted); }
+.small { font-size: 13px; }
+.source {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: 12px;
+}
+.source strong { color: #52647c; }
+.source a { font-weight: 650; }
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: #eef3f8; color: #52647c; font-size: 11px; font-weight: 750;
+}
+.tag.blue { background: var(--blue-soft); color: var(--blue); }
+.tag.teal { background: var(--teal-soft); color: var(--teal); }
+.tag.amber { background: var(--amber-soft); color: var(--amber); }
+.formula {
+  padding: 17px 18px; margin: 12px 0; border: 1px solid #cbdcf0;
+  border-radius: 13px; background: linear-gradient(120deg, #f8fbff, #fff);
+}
+.formula-main {
+  margin: 4px 0 8px; color: #174e87; font-size: clamp(21px, 3vw, 28px);
+  font-weight: 750; letter-spacing: .01em; line-height: 1.4;
+}
+.formula-note { color: var(--muted); font-size: 13px; }
+.formula button {
+  margin-top: 8px; border: 1px solid #cbd9e9; border-radius: 8px;
+  background: #fff; color: var(--blue); padding: 5px 10px; cursor: pointer;
+}
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: #f1f6fc; color: #36506d; font-weight: 750; }
+.steps { counter-reset: step; display: grid; gap: 10px; }
+.step {
+  position: relative; padding: 13px 15px 13px 54px; border: 1px solid var(--line);
+  border-radius: 12px; background: #fff;
+}
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 15px; top: 13px; width: 25px; height: 25px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--blue-soft); color: var(--blue); font-weight: 800;
+}
+details {
+  margin: 12px 0; padding: 12px 15px; border: 1px solid var(--line);
+  border-radius: 12px; background: #fff;
+}
+summary { cursor: pointer; color: #244f7c; font-weight: 750; }
+.question { margin: 14px 0; }
+.question h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.breadcrumb { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.breadcrumb a { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.footer-inner { padding: 20px 0 30px; }
+.kpi { font-size: 25px; font-weight: 800; color: var(--blue); }
+@media (max-width: 760px) {
+  .grid, .grid.three { grid-template-columns: 1fr; }
+  .header-inner, main, .footer-inner { width: min(100% - 24px, 1080px); }
+  .panel { padding: 16px; }
+  h2 { font-size: 21px; }
+  body { font-size: 15px; }
+}
