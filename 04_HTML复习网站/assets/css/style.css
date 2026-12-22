@@ -126,3 +126,5 @@ html[data-theme="dark"] .exam-analysis{
 html[data-theme="dark"] .exam-analysis-header span{background:#3a2a1f;color:#f1b47e}
 html[data-theme="dark"] .exam-analysis-header strong{color:#f1b47e}
 html[data-theme="dark"] .exam-analysis-note{background:#30271f;color:#f1d7bd;border-left-color:#d88b4b}
+html[data-theme="dark"] .exam-analysis th{background:#30271f;color:#f1d7bd}
+html[data-theme="dark"] .exam-analysis td{color:#eee0d2}
