@@ -642,7 +642,7 @@
       ],
       "steps": [
         "先统一单位：L=10 km=10³ km，c=3×10⁵ km/s。",
-        "Δτ≈(10³/(3×10⁵))×(0.30²/(2×1.45)) μs≈1.034 μs=1034 ns。",
+        "Δτ≈(10/(3×10⁵))×(0.30²/(2×1.45)) s≈1.034×10⁻⁶ s=1034 ns。这里 L=10 km、c=3×10⁵ km/s。",
         "B≈441/1034≈0.426 MHz。"
       ],
       "answerChecks": [
@@ -997,7 +997,8 @@
       "answerSource": {
         "title": "教材参考答案扫描节选",
         "bookPage": "教材印刷页 226",
-        "pdfPage": 13,        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+        "pdfPage": 13,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
       },
       "scope": "老师指定的 37 道大题之一",
       "questionSummary": "利用 V≤2.405，分别求给定 Δ 时最大芯半径，以及给定芯半径时允许的最大相对折射率差。",
@@ -1802,7 +1803,7 @@
       "formulas": [
         {
           "name": "量子效率",
-          "tex": "\\eta=\\frac{\\text{产生的电子数}}{\\text{入射光子数}}",
+          "tex": "\\eta=\\frac{N_e}{N_{ph}}",
           "note": ""
         },
         {
@@ -1996,7 +1997,8 @@
         },
         {
           "label": "教材参考答案",
-          "detail": "《光纤通信（第二版）》印刷页 234。"        },
+          "detail": "《光纤通信（第二版）》印刷页 234。"
+        },
         {
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
