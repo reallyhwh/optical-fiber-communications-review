@@ -8,6 +8,9 @@
 - `homework.html`：第一、四、七章课堂作业题库，注明题型已知/待核状态。
 - `chapters/chapter-XX.html`：各章目录与分节讲解。
 - `exercises/teacher-assigned.html`：老师指定的 37 道大题（第二章 16 题、第三章 15 题、第五章 6 题）。
+- `exercises/question.html`：逐题详情页模板，通过 `?id=2-1` 加载对应题目；目前 2-1 已上线样板。
+- `assets/data/teacher-questions/`：逐题数据，保存题目来源、参考答案来源、公式、解题步骤和核对值。
+- `assets/js/question-detail.js`：根据题目 ID 渲染详情页；进度复用 `app.js` 的 Supabase 个人进度机制。
 - `review/formulas.html`：公式速查。
 - `sources.html`：教材、录音、板书和核对文档。
 
