@@ -1,6 +1,12 @@
 name: Deploy review website
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "04_HTML复习网站/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
