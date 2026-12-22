@@ -17,7 +17,9 @@
 
 ## 学习进度
 
-每节末尾有三个可勾选项目。进度保存在当前浏览器 localStorage，不会上传。更换浏览器或清除网站数据后需要重新勾选。
+每节末尾有三个可勾选项目。网站接入 Supabase 后，用户通过邮箱注册 / 登录，进度按账号独立保存到云端，并可跨设备同步。数据库启用 RLS，用户只能访问自己的进度。Supabase 尚未配置时，网站保留本地预览模式。
+
+配置步骤见 `supabase/SETUP.md`，数据库建表和 RLS SQL 见 `supabase/setup.sql`。前端项目地址和 Publishable Key 填写在 `assets/js/supabase-config.js`；只能使用 Publishable Key 或旧版 anon public key，严禁放入 Secret / service_role key。
 
 ## 内容维护原则
 
