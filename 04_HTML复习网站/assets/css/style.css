@@ -72,3 +72,59 @@ html[data-theme="dark"] .scope-callout.exam-legend{
   color:#f1b47e;
   border-left-color:#d88b4b;
 }
+
+
+/* Exam analysis blocks placed before assigned calculation examples */
+.exam-analysis{
+  margin:14px 0 18px;
+  padding:13px 15px;
+  border:1px solid #ead8c5;
+  border-left:3px solid #dc7b2e;
+  background:#fffaf5;
+  color:var(--ink);
+  font-size:13px;
+}
+.exam-analysis-header{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:4px;
+}
+.exam-analysis-header span{
+  display:inline-block;
+  padding:2px 7px;
+  border-radius:3px;
+  background:#fff0e3;
+  color:#a85b21;
+  font-size:11px;
+  font-weight:600;
+}
+.exam-analysis-header strong{font-size:14px;color:#8d4f20}
+.exam-analysis-block{padding:9px 0;border-top:1px dashed #ead8c5}
+.exam-analysis-block:first-of-type{border-top:0}
+.exam-analysis-block h4{margin:0 0 7px;font-size:13px;color:var(--ink)}
+.exam-analysis .table-wrap{margin:6px 0}
+.exam-analysis table{font-size:12px;line-height:1.65}
+.exam-analysis th,.exam-analysis td{padding:6px 8px}
+.exam-analysis ul,.exam-analysis ol{margin:5px 0;padding-left:22px}
+.exam-analysis li{margin:3px 0}
+.exam-analysis p{margin:5px 0;line-height:1.75}
+.exam-analysis-note{
+  margin:7px 0 0!important;
+  padding:7px 9px;
+  border-left:2px solid #d99b67;
+  background:#fff1e3;
+  color:#89511f;
+  font-size:12px;
+}
+html[data-theme="dark"] .exam-analysis{
+  border-color:#66503d;
+  border-left-color:#d88b4b;
+  background:#28231f;
+}
+html[data-theme="dark"] .exam-analysis-header span{background:#3a2a1f;color:#f1b47e}
+html[data-theme="dark"] .exam-analysis-header strong{color:#f1b47e}
+html[data-theme="dark"] .exam-analysis-note{background:#30271f;color:#f1d7bd;border-left-color:#d88b4b}
+html[data-theme="dark"] .exam-analysis th{background:#30271f;color:#f1d7bd}
+html[data-theme="dark"] .exam-analysis td{color:#eee0d2}
