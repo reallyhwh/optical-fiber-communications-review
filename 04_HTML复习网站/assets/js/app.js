@@ -233,7 +233,7 @@
       const output = element.querySelector("[data-chapter-done]");
       if (output) output.textContent = chapterDone + "/" + chapterTotal + " 项";
     });
-    document.querySelectorAll("[data-progress-help]").forEach((element) => {
+    document.querySelectorAll("[data-progress-help], .progress-overview .small.muted, .section-end > div:first-child > .small.muted").forEach((element) => {
       if (cloudConfigured && !currentUser) {
         element.textContent = "请先登录账号，再记录个人学习进度。";
       } else if (cloudConfigured && currentUser) {
