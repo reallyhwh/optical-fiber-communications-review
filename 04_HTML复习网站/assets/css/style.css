@@ -61,3 +61,14 @@ html[data-theme="dark"] .example.worked-example{background:#24211f;border-color:
 html[data-theme="dark"] .example .example-kind{background:#3a2a1f;color:#f1b47e}
 html[data-theme="dark"] .example .question-statement{background:#30271f;color:#eee0d2;border-left-color:#d88b4b}
 html[data-theme="dark"] .example .solution-title{color:#ddd}
+
+.scope-callout.exam-legend{
+  border-left:3px solid #dc7b2e;
+  background:#fff3e8;
+  color:#9a541f;
+}
+html[data-theme="dark"] .scope-callout.exam-legend{
+  background:#3a2a1f;
+  color:#f1b47e;
+  border-left-color:#d88b4b;
+}
