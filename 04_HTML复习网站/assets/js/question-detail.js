@@ -97,7 +97,7 @@
     const toolbar = document.createElement("div");
     toolbar.className = "pdf-render-toolbar";
     const title = document.createElement("span");
-    title.textContent = source.title + (source.crops ? " · 本题裁剪图" : " · 第 " + source.pdfPage + " 页");
+    title.textContent = source.title + (source.crops ? " · 本题裁剪图" : " · 教材印刷页 " + source.bookPage);
     const status = document.createElement("span");
     status.className = "pdf-render-status";
     status.textContent = "正在加载扫描页…";
@@ -107,7 +107,7 @@
     canvasWrap.className = "pdf-render-canvas-wrap";
     const canvas = document.createElement("canvas");
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", source.title + (source.crops ? "，本题裁剪扫描图" : "，第 " + source.pdfPage + " 页"));
+    canvas.setAttribute("aria-label", source.title + (source.crops ? "，本题裁剪扫描图" : "，教材印刷页 " + source.bookPage));
     canvasWrap.appendChild(canvas);
     viewer.append(toolbar, canvasWrap);
     container.replaceChildren(viewer);
@@ -116,7 +116,7 @@
     link.href = source.url;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "打开原始 PDF 文件";
+    link.textContent = source.title && source.title.includes("扫描节选") ? "打开扫描节选 PDF" : "打开原始 PDF 文件";
     $(linkId).replaceChildren(link);
 
     (source.crops ? renderPdfCrops(viewer, canvas, status, source) : renderPdfPage(viewer, canvas, status, source)).catch((error) => {
@@ -181,9 +181,18 @@
   async function init() {
     const id = new URLSearchParams(window.location.search).get("id") || "2-1";
     try {
-      const response = await fetch("../assets/data/teacher-questions/" + encodeURIComponent(id) + ".json");
-      if (!response.ok) throw new Error("未找到这道题的详情资料。");
-      const data = await response.json();
+      let data;
+      if (id === "2-1") {
+        const response = await fetch("../assets/data/teacher-questions/2-1.json");
+        if (!response.ok) throw new Error("未找到这道题的详情资料。");
+        data = await response.json();
+      } else {
+        const response = await fetch("../assets/data/teacher-questions/index.json");
+        if (!response.ok) throw new Error("题目索引暂不可用。");
+        const index = await response.json();
+        data = index.questions && index.questions[id];
+        if (!data) throw new Error("未找到这道题的详情资料。");
+      }
 
       document.title = data.id + "｜" + data.title + "｜光纤通信期末复习";
       $("question-title").textContent = data.id + "｜" + data.title;
@@ -198,7 +207,10 @@
       addTextItems($("target-list"), data.targets);
 
       $("formula-list").replaceChildren();
-      data.formulas.forEach((formula) => {
+      if (!data.formulas || data.formulas.length === 0) {
+        $("formula-list").textContent = "本题为概念题，无需套用计算公式。";
+      } else {
+        data.formulas.forEach((formula) => {
         const item = document.createElement("div");
         item.className = "formula-item";
         const name = document.createElement("div");
@@ -212,11 +224,31 @@
         note.textContent = formula.note;
         item.append(name, line, note);
         $("formula-list").appendChild(item);
-      });
+        });
+      }
 
       $("answer-source-label").textContent = data.answerSource.title + " · " + data.answerSource.bookPage;
       renderSource("answer-pdf", "answer-pdf-link", data.answerSource);
       addTextItems($("solution-steps"), data.steps);
+
+      const warningBox = $("question-warning");
+      if (warningBox) {
+        warningBox.hidden = !data.warning;
+        warningBox.textContent = data.warning ? "原书答案勘误提醒：" + data.warning : "";
+      }
+
+      document.querySelectorAll("[data-progress]").forEach((input, index) => {
+        input.dataset.progress = "teacher-q-" + id + "-" + (index === 0 ? "understood" : "solved");
+      });
+
+      const chapterLink = $("chapter-link");
+      if (chapterLink) {
+        const chapterCode = data.chapter.startsWith("第二章") ? "02" :
+          data.chapter.startsWith("第三章") ? "03" :
+          data.chapter.startsWith("第五章") ? "05" : "01";
+        chapterLink.href = "../chapters/chapter-" + chapterCode + ".html";
+        chapterLink.textContent = "查看本章知识";
+      }
 
       $("answer-checks").replaceChildren();
       data.answerChecks.forEach((entry) => {

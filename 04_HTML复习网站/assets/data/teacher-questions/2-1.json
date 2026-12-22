@@ -93,5 +93,6 @@
       "label": "资料一致性核对表",
       "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/04_%E8%B5%84%E6%96%99%E4%B8%80%E8%87%B4%E6%80%A7%E6%A0%B8%E5%AF%B9%E8%A1%A8.md"
     }
-  ]
+  ],
+  "warning": "教材参考答案第（3）步公式写的是 Δτmax≈n₁LΔ/c，却代入 NA=0.384（而前面算出的 Δ=0.033），所以印刷答案得到 1.92 ns；按公式一致计算约为 0.165 ns。请向老师确认考试评分口径。"
 }

@@ -1,0 +1,2765 @@
+{
+  "version": 1,
+  "description": "老师指定的 36 道剩余大题；2-1 仍使用独立详情文件。原题与答案扫描均为教材指定题目节选。",
+  "questions": {
+    "2-2": {
+      "id": "2-2",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "截止波长、归一化频率与模式数",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 1,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 220",
+        "pdfPage": 1,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定芯层折射率、相对折射率差、芯半径和工作波长，求不同 LP 模的截止波长、归一化频率及模式数。",
+      "givens": [
+        "n₁=1.50，Δ=0.01，芯半径 a=25 μm，工作波长 λ=1 μm。",
+        "先由 Δ 求包层折射率 n₂。"
+      ],
+      "targets": [
+        "LP₀₁、LP₁₁、LP₀₂、LP₁₂ 的截止波长",
+        "归一化频率 V",
+        "阶跃型光纤模式数 N"
+      ],
+      "formulas": [
+        {
+          "name": "包层折射率",
+          "tex": "n_2=n_1(1-\\Delta)",
+          "note": ""
+        },
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "截止波长",
+          "tex": "\\lambda_c=\\frac{2\\pi a\\,NA}{V_c}",
+          "note": "LP₀₁ 为基模，没有截止波长；LP₁₁、LP₀₂、LP₁₂ 的 Vc 分别取 2.405、3.832、5.520。"
+        },
+        {
+          "name": "归一化频率",
+          "tex": "V=\\frac{2\\pi a\\,NA}{\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "阶跃型模式数",
+          "tex": "N\\approx\\frac{V^2}{2}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先算 n₂=1.50×(1−0.01)=1.485。",
+        "再算 NA=√(1.50²−1.485²)≈0.2116。",
+        "将 a=25 μm 和 NA 代入截止波长公式：LP₁₁≈13.82 μm，LP₀₂≈8.67 μm，LP₁₂≈6.02 μm；LP₀₁ 无截止波长。",
+        "V=2π×25×0.2116/1≈33.24。",
+        "N≈33.24²/2≈552.4。"
+      ],
+      "answerChecks": [
+        {
+          "name": "n₂",
+          "value": "1.485"
+        },
+        {
+          "name": "NA",
+          "value": "0.2116"
+        },
+        {
+          "name": "LP₁₁ 截止波长",
+          "value": "13.82 μm"
+        },
+        {
+          "name": "LP₀₂ 截止波长",
+          "value": "8.67 μm"
+        },
+        {
+          "name": "LP₁₂ 截止波长",
+          "value": "6.02 μm"
+        },
+        {
+          "name": "V",
+          "value": "33.24"
+        },
+        {
+          "name": "N",
+          "value": "约 552"
+        }
+      ],
+      "pitfalls": [
+        "LP₀₁ 是基模，不存在截止波长。",
+        "V 是无量纲量，不是 Hz。",
+        "注意 n₂ 必须由题给 Δ 计算，不能直接套错包层折射率。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 220。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ],
+      "warning": "教材参考答案的印刷数值为 LP₁₁=11.28 μm、LP₀₂=7.084 μm、LP₁₂=4.918 μm、V=27.14、N=368.29；这些结果与题给 n₂=1.485 不一致，反而接近使用 n₂≈1.49 的结果。按题给条件复算应采用本页标注的数值，考试前建议向老师确认。"
+    },
+    "2-3": {
+      "id": "2-3",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "单模条件反求纤芯半径与相对折射率差",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 2,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 220",
+        "pdfPage": 2,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "利用单模传输条件 V≤2.405，分别求给定 Δ 时的最大纤芯半径，以及给定半径时允许的最大 Δ。",
+      "givens": [
+        "n₁=1.50，工作波长 λ=1.30 μm。",
+        "第（1）问 Δ=0.25；第（2）问 a=5 μm。"
+      ],
+      "targets": [
+        "第（1）问最大芯半径 a_max",
+        "第（2）问最大相对折射率差 Δ_max"
+      ],
+      "formulas": [
+        {
+          "name": "单模条件",
+          "tex": "V=\\frac{2\\pi a}{\\lambda}\\sqrt{n_1^2-n_2^2}\\leq2.405",
+          "note": ""
+        },
+        {
+          "name": "最大芯半径",
+          "tex": "a_{\\max}=\\frac{2.405\\lambda}{2\\pi\\sqrt{n_1^2-n_2^2}}",
+          "note": ""
+        },
+        {
+          "name": "相对折射率差",
+          "tex": "\\Delta=\\frac{n_1-n_2}{n_1}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "第（1）问：n₂=n₁(1−Δ)=1.50×0.75=1.125。",
+        "代入单模边界 V=2.405，得到 a_max≈0.501 μm。",
+        "第（2）问：固定 a=5 μm，先由 V≤2.405 反求 √(n₁²−n₂²) 的上限，再换算 Δ。",
+        "得到 Δ_max≈0.0016。"
+      ],
+      "answerChecks": [
+        {
+          "name": "最大芯半径",
+          "value": "0.501 μm"
+        },
+        {
+          "name": "最大 Δ",
+          "value": "0.0016"
+        }
+      ],
+      "pitfalls": [
+        "单模条件是 V≤2.405，不要误用模式数公式。",
+        "a 是半径，不是直径。",
+        "Δ=0.25 是 25%，不要误写成 0.25%。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 220。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-8": {
+      "id": "2-8",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "水中最大接收角与空气中数值孔径",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 3,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 221",
+        "pdfPage": 3,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "分别计算光纤浸在水中时的最大接收角，以及光纤放在空气中时的数值孔径。",
+      "givens": [
+        "n₁=1.52，n₂=1.49。",
+        "水的折射率 n₀=1.33；空气折射率近似为 1。"
+      ],
+      "targets": [
+        "水中最大接收角",
+        "空气中的数值孔径 NA"
+      ],
+      "formulas": [
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "外界介质中的最大接收角",
+          "tex": "\\theta_{\\max}=\\arcsin\\left(\\frac{NA}{n_0}\\right)",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先算 NA=√(1.52²−1.49²)≈0.301。",
+        "在水中，θ_max=arcsin(0.301/1.33)≈13.0°。",
+        "在空气中，光纤 NA 仍由芯层、包层折射率决定，约为 0.30。"
+      ],
+      "answerChecks": [
+        {
+          "name": "水中最大接收角",
+          "value": "约 13°"
+        },
+        {
+          "name": "空气中 NA",
+          "value": "约 0.30"
+        }
+      ],
+      "pitfalls": [
+        "NA 由 n₁、n₂ 决定；最大接收角还要除以外界介质折射率 n₀。",
+        "不要把水中的接收角直接当作空气中的接收角。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 221。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-9": {
+      "id": "2-9",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "阶跃光纤数值孔径与最大时延差",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 4,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 221–222",
+        "pdfPage": 4,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "先求阶跃光纤的 NA 和最大时延差，再分析去掉包层与涂覆层后的裸光纤。",
+      "givens": [
+        "n₁=1.50，Δ=1%，L=1 km。",
+        "去掉包层后按裸光纤 n₁=1.50、外界 n₂=1.00 计算。"
+      ],
+      "targets": [
+        "原光纤 NA 与最大时延差",
+        "裸光纤 NA 与最大时延差"
+      ],
+      "formulas": [
+        {
+          "name": "弱导近似 NA",
+          "tex": "NA\\approx n_1\\sqrt{2\\Delta}",
+          "note": ""
+        },
+        {
+          "name": "模式最大时延差",
+          "tex": "\\Delta\\tau_{\\max}\\approx\\frac{n_1L}{c}\\Delta",
+          "note": ""
+        },
+        {
+          "name": "裸光纤 NA",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "裸光纤时延差",
+          "tex": "\\Delta\\tau_{\\max}=\\frac{n_1L}{c}\\cdot\\frac{n_1-n_2}{n_2}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "原光纤：NA≈1.50×√0.02≈0.212。",
+        "原光纤：Δτ_max≈1.50×1000/(3×10⁸)×0.01≈50 ns。",
+        "去掉包层后：NA=√(1.50²−1.00²)≈1.118。",
+        "按教材给出的裸光纤公式计算，最大时延差约 2.5 μs。"
+      ],
+      "answerChecks": [
+        {
+          "name": "原光纤 NA",
+          "value": "0.212"
+        },
+        {
+          "name": "原光纤时延差",
+          "value": "50 ns"
+        },
+        {
+          "name": "裸光纤 NA",
+          "value": "1.118"
+        },
+        {
+          "name": "裸光纤时延差",
+          "value": "2.5 μs"
+        }
+      ],
+      "pitfalls": [
+        "长度 L 要换成 m，光速用 m/s。",
+        "去掉包层后 n₂ 改为外界介质折射率 1.00，不能继续使用原来的包层折射率。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 221–222。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-10": {
+      "id": "2-10",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "不同波长下单模光纤最大芯半径",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 5,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 222",
+        "pdfPage": 5,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定阶跃光纤的 n₁ 和 Δ，分别计算三个工作波长下满足单模传输的最大芯半径。",
+      "givens": [
+        "Δ=0.005，n₁=1.50。",
+        "工作波长分别为 0.85 μm、1.31 μm、1.55 μm。"
+      ],
+      "targets": [
+        "三个波长下的最大纤芯半径 a_max"
+      ],
+      "formulas": [
+        {
+          "name": "数值孔径近似值",
+          "tex": "NA\\approx n_1\\sqrt{2\\Delta}=0.15",
+          "note": ""
+        },
+        {
+          "name": "单模最大半径",
+          "tex": "a_{\\max}=\\frac{2.405\\lambda}{2\\pi NA}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先算 NA≈1.50×√(2×0.005)=0.15。",
+        "分别代入三个波长：0.85 μm 时 a_max≈2.17 μm。",
+        "1.31 μm 时 a_max≈3.34 μm。",
+        "1.55 μm 时 a_max≈3.96 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "0.85 μm",
+          "value": "2.17 μm"
+        },
+        {
+          "name": "1.31 μm",
+          "value": "3.34 μm"
+        },
+        {
+          "name": "1.55 μm",
+          "value": "3.96 μm"
+        }
+      ],
+      "pitfalls": [
+        "波长越长，允许的最大芯半径越大。",
+        "题目问的是半径 a，不是芯径 2a。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 222。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ],
+      "warning": "教材参考答案给出 0.85 μm 时 2.164 μm，但后两项印刷为 1.31 μm 时 2.164 μm、1.55 μm 时 3.36 μm；按同一公式复算应约为 3.34 μm、3.96 μm，原答案后两项存在数值不一致。"
+    },
+    "2-11": {
+      "id": "2-11",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "阶跃型与渐变型光纤模式数比较",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 6,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 222",
+        "pdfPage": 6,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据纤芯直径、相对折射率差和波长，计算阶跃型与渐变型光纤的导模数量，并比较波长变化的影响。",
+      "givens": [
+        "芯直径 2a=50 μm，Δ=0.01，n₁=1.45。",
+        "波长先取 0.85 μm，再取 1.31 μm；渐变型参数 g=2。"
+      ],
+      "targets": [
+        "两种折射率分布下的模式数",
+        "波长变为 1.31 μm 后的模式数"
+      ],
+      "formulas": [
+        {
+          "name": "归一化频率",
+          "tex": "V=\\frac{2\\pi a n_1\\sqrt{2\\Delta}}{\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "阶跃型模式数",
+          "tex": "M_{\\mathrm{step}}\\approx\\frac{V^2}{2}",
+          "note": ""
+        },
+        {
+          "name": "抛物线渐变型模式数",
+          "tex": "M_{\\mathrm{GI}}\\approx\\frac{V^2}{4}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先取半径 a=25 μm。",
+        "λ=0.85 μm 时 V≈38：阶跃型 M≈38²/2=722；渐变型 M≈38²/4=361。",
+        "λ=1.31 μm 时 V≈25：阶跃型 M≈313；渐变型 M≈156。",
+        "波长增大，V 减小，因此可传输模式数减少。"
+      ],
+      "answerChecks": [
+        {
+          "name": "0.85 μm 阶跃型",
+          "value": "722"
+        },
+        {
+          "name": "0.85 μm 渐变型",
+          "value": "361"
+        },
+        {
+          "name": "1.31 μm 阶跃型",
+          "value": "313"
+        },
+        {
+          "name": "1.31 μm 渐变型",
+          "value": "156"
+        }
+      ],
+      "pitfalls": [
+        "题目给的是直径 2a=50 μm，代公式前要先取半径 a=25 μm。",
+        "渐变型 g=2 时模式数约为阶跃型的一半。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 222。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-12": {
+      "id": "2-12",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "双波段单模传输的最大芯径",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46",
+        "pdfPage": 7,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 222–223",
+        "pdfPage": 7,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据芯层、包层折射率和两个工作波段，求在两个波段都满足单模条件时的最大芯径。",
+      "givens": [
+        "n₁=1.4258，n₂=1.4205。",
+        "工作波长为 1.30 μm 和 1.55 μm。"
+      ],
+      "targets": [
+        "同时满足单模传输时的最大纤芯直径"
+      ],
+      "formulas": [
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "单模最大芯径",
+          "tex": "2a_{\\max}=\\frac{2.405\\lambda_{\\min}}{\\pi NA}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先算 NA=√(1.4258²−1.4205²)≈0.1228。",
+        "两个波段都要满足单模，限制更严格的是较短波长 1.30 μm。",
+        "代入 2a_max=2.405×1.30/(π×0.1228)，得到约 8.10 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "NA",
+          "value": "0.1228"
+        },
+        {
+          "name": "按题给数据计算的最大芯径",
+          "value": "约 8.10 μm"
+        },
+        {
+          "name": "教材印刷答案",
+          "value": "9.53 μm"
+        }
+      ],
+      "pitfalls": [
+        "两个工作波段同时满足单模时，应使用较短的波长作为限制条件。",
+        "题目问芯径 2a，不要把半径 a 当成最终答案。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 222–223。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ],
+      "warning": "教材参考答案印刷结果为 9.53 μm；按题给 n₁=1.4258、n₂=1.4205 和 λ_min=1.30 μm 复算约为 8.10 μm，公式与印刷数值不一致，建议向老师确认。"
+    },
+    "2-14": {
+      "id": "2-14",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "阶跃多模光纤带宽计算",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 46–47",
+        "pdfPage": 8,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 223–224",
+        "pdfPage": 8,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定长度、数值孔径和芯层折射率，先算模式时延差，再求光纤带宽。",
+      "givens": [
+        "L=10 km，NA=0.30，n₁=1.450。"
+      ],
+      "targets": [
+        "模式时延差 Δτ",
+        "光纤 3 dB 带宽"
+      ],
+      "formulas": [
+        {
+          "name": "阶跃多模时延差",
+          "tex": "\\Delta\\tau\\approx\\frac{L\\,NA^2}{2n_1c}",
+          "note": ""
+        },
+        {
+          "name": "3 dB 带宽",
+          "tex": "B_{3\\mathrm{dB}}(\\mathrm{MHz})\\approx\\frac{441}{\\Delta\\tau(\\mathrm{ns})}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先统一单位：L=10 km=10³ km，c=3×10⁵ km/s。",
+        "Δτ≈(10³/(3×10⁵))×(0.30²/(2×1.45)) μs≈1.034 μs=1034 ns。",
+        "B≈441/1034≈0.426 MHz。"
+      ],
+      "answerChecks": [
+        {
+          "name": "时延差",
+          "value": "1034 ns"
+        },
+        {
+          "name": "3 dB 带宽",
+          "value": "0.426 MHz"
+        }
+      ],
+      "pitfalls": [
+        "带宽公式中的 Δτ 要用 ns，结果才对应 MHz。",
+        "不要漏掉公式分母中的 2n₁。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 46–47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 223–224。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-16": {
+      "id": "2-16",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "阶跃光纤 NA 与最大入射角",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 9,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 224",
+        "pdfPage": 9,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据芯层、包层折射率求数值孔径，再求空气中允许的最大入射角。",
+      "givens": [
+        "n₁=1.48，n₂=1.46。",
+        "端面外介质折射率 n₀=1.00。"
+      ],
+      "targets": [
+        "数值孔径 NA",
+        "最大入射角 θ_max"
+      ],
+      "formulas": [
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "最大入射角",
+          "tex": "\\theta_{\\max}=\\arcsin\\left(\\frac{NA}{n_0}\\right)",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "NA=√(1.48²−1.46²)≈0.2425。",
+        "θ_max=arcsin(0.2425/1.00)≈14.03°。"
+      ],
+      "answerChecks": [
+        {
+          "name": "NA",
+          "value": "0.2425"
+        },
+        {
+          "name": "最大入射角",
+          "value": "14.03°"
+        }
+      ],
+      "pitfalls": [
+        "最大入射角要结合端面外介质折射率 n₀。",
+        "角度结果使用反正弦，注意计算器的角度模式。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 224。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-17": {
+      "id": "2-17",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "由折射率求相对折射率差与 NA",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 10,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 224",
+        "pdfPage": 10,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定芯层和包层折射率，计算相对折射率差和数值孔径。",
+      "givens": [
+        "n₁=1.50，n₂=1.45。"
+      ],
+      "targets": [
+        "相对折射率差 Δ",
+        "数值孔径 NA"
+      ],
+      "formulas": [
+        {
+          "name": "相对折射率差",
+          "tex": "\\Delta=\\frac{n_1-n_2}{n_1}",
+          "note": ""
+        },
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "Δ=(1.50−1.45)/1.50≈0.0333。",
+        "NA=√(1.50²−1.45²)≈0.3841。"
+      ],
+      "answerChecks": [
+        {
+          "name": "Δ",
+          "value": "0.0333（约 3.33%）"
+        },
+        {
+          "name": "NA",
+          "value": "0.3841"
+        }
+      ],
+      "pitfalls": [
+        "Δ 是相对折射率差，NA 是数值孔径，两者不能混写。",
+        "Δ 的分母是 n₁。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 224。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-18": {
+      "id": "2-18",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "归一化频率与多模模式数",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 11,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 224–225",
+        "pdfPage": 11,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据 n₁、Δ、芯半径和波长，计算归一化频率 V 与模式数 M。",
+      "givens": [
+        "n₁=1.50，Δ=0.01，a=25 μm，λ=1 μm。"
+      ],
+      "targets": [
+        "归一化频率 V",
+        "阶跃型光纤模式数 M"
+      ],
+      "formulas": [
+        {
+          "name": "包层折射率",
+          "tex": "n_2=n_1(1-\\Delta)",
+          "note": ""
+        },
+        {
+          "name": "归一化频率",
+          "tex": "V=\\frac{2\\pi a}{\\lambda}\\sqrt{n_1^2-n_2^2}",
+          "note": ""
+        },
+        {
+          "name": "模式数",
+          "tex": "M\\approx\\frac{V^2}{2}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "n₂=(1−0.01)×1.50=1.485。",
+        "V≈(2π×25/1)×√(1.50²−1.485²)≈33.2。",
+        "M≈33.2²/2≈551.1。"
+      ],
+      "answerChecks": [
+        {
+          "name": "V",
+          "value": "33.2"
+        },
+        {
+          "name": "模式数 M",
+          "value": "551.12"
+        }
+      ],
+      "pitfalls": [
+        "芯半径 a 用 μm 时，波长也用 μm。",
+        "阶跃型光纤使用 M≈V²/2；渐变型不能套用同一系数。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 224–225。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-19": {
+      "id": "2-19",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "由模式数反求芯径并比较波长影响",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 12,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 225",
+        "pdfPage": 12,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "已知多模阶跃光纤在 850 nm 下约支持 1000 个模式，反求纤芯尺寸，再求 1310 nm 和 1550 nm 下的模式数。",
+      "givens": [
+        "NA=0.20；850 nm 时模式数 M≈1000。",
+        "后续波长为 1310 nm 和 1550 nm。"
+      ],
+      "targets": [
+        "纤芯半径与直径",
+        "两个波长下的模式数"
+      ],
+      "formulas": [
+        {
+          "name": "阶跃型模式数",
+          "tex": "M\\approx\\frac{V^2}{2}",
+          "note": ""
+        },
+        {
+          "name": "归一化频率",
+          "tex": "V=\\frac{2\\pi a\\,NA}{\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "由模式数反求 V",
+          "tex": "V=\\sqrt{2M}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先求 V=√(2×1000)≈44.7。",
+        "a=λV/(2πNA)=0.85×44.7/(2π×0.20)≈30.2 μm。",
+        "因此芯径 2a≈60.4 μm。",
+        "1310 nm：V≈28.8，M≈414.7。",
+        "1550 nm：V≈24.3，M≈295.8。"
+      ],
+      "answerChecks": [
+        {
+          "name": "纤芯半径 a",
+          "value": "约 30 μm"
+        },
+        {
+          "name": "纤芯直径 2a",
+          "value": "约 60 μm"
+        },
+        {
+          "name": "1310 nm 模式数",
+          "value": "约 415"
+        },
+        {
+          "name": "1550 nm 模式数",
+          "value": "约 296"
+        }
+      ],
+      "pitfalls": [
+        "题目问的是纤芯直径 2a；公式先求出的是半径 a。",
+        "波长增大时 V 按 1/λ 下降，模式数按 1/λ² 下降。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 225。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ],
+      "warning": "教材参考答案把计算得到的 a≈30 μm 直接作为“纤芯直径”写出；按符号定义 a 是半径，因此题目所问直径应约为 60 μm。后续模式数计算使用的 a=30 μm，实际按半径处理。"
+    },
+    "2-21": {
+      "id": "2-21",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "单模条件反求芯半径或 Δ",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 13,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 226",
+        "pdfPage": 13,        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "利用 V≤2.405，分别求给定 Δ 时最大芯半径，以及给定芯半径时允许的最大相对折射率差。",
+      "givens": [
+        "n₁=1.50，λ=1.31 μm。",
+        "第（1）问 Δ=0.25；第（2）问 a=5 μm。"
+      ],
+      "targets": [
+        "最大芯半径 a_max",
+        "最大相对折射率差 Δ_max"
+      ],
+      "formulas": [
+        {
+          "name": "单模条件",
+          "tex": "V=\\frac{2\\pi a}{\\lambda}\\sqrt{n_1^2-n_2^2}\\leq2.405",
+          "note": ""
+        },
+        {
+          "name": "最大芯半径",
+          "tex": "a_{\\max}=\\frac{2.405\\lambda}{2\\pi\\sqrt{n_1^2-n_2^2}}",
+          "note": ""
+        },
+        {
+          "name": "相对折射率差",
+          "tex": "\\Delta=\\frac{n_1-n_2}{n_1}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "第（1）问由 Δ=0.25 得 n₂=1.50×(1−0.25)=1.125。",
+        "代入单模边界，a_max≈0.5015 μm。",
+        "第（2）问固定 a=5 μm，反求允许的折射率差，得到 Δ_max≈0.0016。"
+      ],
+      "answerChecks": [
+        {
+          "name": "最大芯半径",
+          "value": "0.5015 μm"
+        },
+        {
+          "name": "最大 Δ",
+          "value": "0.0016"
+        }
+      ],
+      "pitfalls": [
+        "题目中的 λ=1.31 μm 是工作波长。",
+        "半径与直径不要混淆；V 的边界值为 2.405。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 226。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-23": {
+      "id": "2-23",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "不同波长信号经过光纤后的功率",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 14,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 226–227",
+        "pdfPage": 14,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定两个波长的输入功率和衰减系数，计算 8 km、20 km 处的输出功率。",
+      "givens": [
+        "1300 nm：Pin=150 μW，α=0.6 dB/km。",
+        "1550 nm：Pin=100 μW，α=0.3 dB/km。",
+        "传输距离分别为 8 km、20 km。"
+      ],
+      "targets": [
+        "两种波长在两个距离处的输出功率"
+      ],
+      "formulas": [
+        {
+          "name": "总损耗",
+          "tex": "A=\\alpha L",
+          "note": ""
+        },
+        {
+          "name": "输出功率",
+          "tex": "P_{out}=P_{in}\\times10^{-\\alpha L/10}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "1300 nm、8 km：损耗 0.6×8=4.8 dB，Pout≈150×10^(−4.8/10)=49.67 μW。",
+        "1300 nm、20 km：损耗 12 dB，Pout≈9.46 μW。",
+        "1550 nm、8 km：损耗 2.4 dB，Pout≈57.54 μW。",
+        "1550 nm、20 km：损耗 6 dB，Pout≈25.12 μW。"
+      ],
+      "answerChecks": [
+        {
+          "name": "1300 nm，8 km",
+          "value": "49.67 μW"
+        },
+        {
+          "name": "1300 nm，20 km",
+          "value": "9.46 μW"
+        },
+        {
+          "name": "1550 nm，8 km",
+          "value": "57.54 μW"
+        },
+        {
+          "name": "1550 nm，20 km",
+          "value": "25.12 μW"
+        }
+      ],
+      "pitfalls": [
+        "α 的单位是 dB/km，乘以 L 后才是总损耗 dB。",
+        "dB 是对数损耗，不能直接用 Pin−αL 做线性功率减法。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 226–227。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "2-25": {
+      "id": "2-25",
+      "chapter": "第二章｜光纤和光缆",
+      "title": "模式时延差、RMS 脉冲展宽与带宽距离积",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 47",
+        "pdfPage": 15,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 227–228",
+        "pdfPage": 15,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "给定阶跃光纤链路长度、芯层折射率和相对折射率差，计算最大模式时延差、均方根脉冲展宽和带宽距离积。",
+      "givens": [
+        "L=5 km，n₁=1.49，Δ=0.01。"
+      ],
+      "targets": [
+        "最大模式时延差 Δτ_max",
+        "RMS 脉冲展宽 σ",
+        "带宽距离积 BL"
+      ],
+      "formulas": [
+        {
+          "name": "包层折射率",
+          "tex": "n_2=n_1(1-\\Delta)",
+          "note": ""
+        },
+        {
+          "name": "最大模式时延差",
+          "tex": "\\Delta\\tau_{\\max}\\approx\\frac{n_1L\\Delta}{c}",
+          "note": ""
+        },
+        {
+          "name": "RMS 展宽",
+          "tex": "\\sigma=\\frac{\\Delta\\tau_{\\max}}{2.355}",
+          "note": ""
+        },
+        {
+          "name": "带宽",
+          "tex": "B(\\mathrm{MHz})\\approx\\frac{441}{\\Delta\\tau_{\\max}(\\mathrm{ns})}",
+          "note": ""
+        },
+        {
+          "name": "带宽距离积",
+          "tex": "BL=B\\times L",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "n₂=(1−0.01)×1.49=1.4751。",
+        "按教材公式计算 Δτ_max≈251 ns。",
+        "σ=251/2.355≈106.6 ns。",
+        "B≈441/251≈1.76 MHz。",
+        "BL≈1.76×5=8.8 MHz·km。"
+      ],
+      "answerChecks": [
+        {
+          "name": "最大时延差",
+          "value": "251 ns"
+        },
+        {
+          "name": "RMS 展宽",
+          "value": "106.6 ns"
+        },
+        {
+          "name": "带宽",
+          "value": "1.76 MHz"
+        },
+        {
+          "name": "带宽距离积",
+          "value": "8.8 MHz·km"
+        }
+      ],
+      "pitfalls": [
+        "RMS 展宽要除以 2.355，不是乘以 2.355。",
+        "带宽距离积还要乘以光纤长度 5 km。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 47。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 227–228。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-2": {
+      "id": "3-2",
+      "chapter": "第三章｜通信用光器件",
+      "title": "GaAs 激光器的发射频率与波长",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76",
+        "pdfPage": 16,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 228",
+        "pdfPage": 16,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据 GaAs 的禁带宽度，计算激光器辐射光的频率和波长。",
+      "givens": [
+        "GaAs 禁带宽度 Eg=1.424 eV。",
+        "普朗克常数 h=6.626×10⁻³⁴ J·s，电子电荷 e=1.602×10⁻¹⁹ C。"
+      ],
+      "targets": [
+        "发射频率 f",
+        "发射波长 λ"
+      ],
+      "formulas": [
+        {
+          "name": "禁带宽度与光子能量",
+          "tex": "E_g=hf",
+          "note": ""
+        },
+        {
+          "name": "频率",
+          "tex": "f=\\frac{E_g e}{h}",
+          "note": ""
+        },
+        {
+          "name": "波长",
+          "tex": "\\lambda=\\frac{hc}{E_g e}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "先把 Eg 从 eV 换成 J：1.424×1.602×10⁻¹⁹ J。",
+        "f=Eg/h≈3.44×10¹⁴ Hz。",
+        "λ=hc/Eg≈0.871 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "发射频率",
+          "value": "3.44×10¹⁴ Hz"
+        },
+        {
+          "name": "发射波长",
+          "value": "0.871 μm"
+        }
+      ],
+      "pitfalls": [
+        "Eg 用 eV 时要乘电子电荷换算成 J。",
+        "不要把频率单位 MHz 与 Hz 混淆。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 228。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-5": {
+      "id": "3-5",
+      "chapter": "第三章｜通信用光器件",
+      "title": "光子能量与无线电波能量",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76",
+        "pdfPage": 17,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 229",
+        "pdfPage": 17,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "分别计算 1 μm 光子的能量，以及 1 MHz、1000 MHz 无线电波的单个光子能量。",
+      "givens": [
+        "光波长 λ=1 μm。",
+        "无线电频率 f=1 MHz 和 1000 MHz。"
+      ],
+      "targets": [
+        "三种情况下的能量 E"
+      ],
+      "formulas": [
+        {
+          "name": "光子能量",
+          "tex": "E=hf=\\frac{hc}{\\lambda}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "1 μm 光子的能量：E=hc/λ≈1.9884×10⁻¹⁹ J。",
+        "1 MHz 无线电波：E=hf≈6.63×10⁻²⁸ J。",
+        "1000 MHz 无线电波：E=hf≈6.63×10⁻²⁵ J。"
+      ],
+      "answerChecks": [
+        {
+          "name": "1 μm 光子",
+          "value": "1.9884×10⁻¹⁹ J"
+        },
+        {
+          "name": "1 MHz 无线电波",
+          "value": "6.63×10⁻²⁸ J"
+        },
+        {
+          "name": "1000 MHz 无线电波",
+          "value": "6.63×10⁻²⁵ J"
+        }
+      ],
+      "pitfalls": [
+        "光波给的是波长，使用 E=hc/λ；无线电给的是频率，使用 E=hf。",
+        "MHz 要先换算为 Hz。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 229。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-9": {
+      "id": "3-9",
+      "chapter": "第三章｜通信用光器件",
+      "title": "由禁带宽度求半导体激光器发射波长",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76",
+        "pdfPage": 18,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 230",
+        "pdfPage": 18,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "已知 GaAs 与 InGaAsP 的禁带宽度，计算对应的发射波长。",
+      "givens": [
+        "GaAs：Eg=1.43 eV。",
+        "InGaAsP：Eg=0.96 eV。"
+      ],
+      "targets": [
+        "两种材料对应的发射波长"
+      ],
+      "formulas": [
+        {
+          "name": "禁带宽度与波长换算",
+          "tex": "\\lambda(\\mu m)\\approx\\frac{1.24}{E_g(\\mathrm{eV})}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "GaAs：λ=1.24/1.43≈0.867 μm。",
+        "InGaAsP：λ=1.24/0.96≈1.292 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "GaAs",
+          "value": "0.867 μm"
+        },
+        {
+          "name": "InGaAsP",
+          "value": "1.292 μm"
+        }
+      ],
+      "pitfalls": [
+        "Eg 用 eV 时，常数 1.24 对应 λ 的单位为 μm。",
+        "禁带宽度越小，发射波长越长。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 230。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-10": {
+      "id": "3-10",
+      "chapter": "第三章｜通信用光器件",
+      "title": "箱式谐振腔纵模数量与波长间隔",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76",
+        "pdfPage": 19,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 230–231",
+        "pdfPage": 19,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据箱式谐振腔的三个方向尺寸和模式条件，求允许的纵模数量及相邻纵模波长间隔。",
+      "givens": [
+        "λ=1.3 μm，腔长 l=150 μm，宽 w=20 μm，厚 d=1.0 μm，折射率 n=4。",
+        "模式整数 m、s、q 均为正整数。"
+      ],
+      "targets": [
+        "谐振腔允许的纵模模数",
+        "m=s=1 时相邻纵模波长间隔"
+      ],
+      "formulas": [
+        {
+          "name": "箱式谐振腔模式条件",
+          "tex": "\\left(\\frac{2n}{\\lambda}\\right)^2=\\left(\\frac{m}{d}\\right)^2+\\left(\\frac{s}{w}\\right)^2+\\left(\\frac{q}{l}\\right)^2",
+          "note": ""
+        },
+        {
+          "name": "相邻纵模波长间隔",
+          "tex": "\\Delta\\lambda\\approx2nl\\left(\\frac{1}{q^2}-\\frac{1}{(q+1)^2}\\right)",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "将 n=4、λ=1.3 μm、l=150 μm、w=20 μm、d=1.0 μm 代入模式条件。",
+        "令 m=s=1，求得允许的最大纵模整数 q≈910。",
+        "按相邻纵模条件计算波长间隔，教材结果约 1.45 nm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "允许的纵模模数",
+          "value": "约 910"
+        },
+        {
+          "name": "相邻纵模间隔",
+          "value": "约 1.45 nm"
+        }
+      ],
+      "pitfalls": [
+        "不要把腔长 l、宽 w、厚 d 的方向对应关系写反。",
+        "m、s、q 是整数模数，q 对应腔长方向。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 230–231。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-11": {
+      "id": "3-11",
+      "chapter": "第三章｜通信用光器件",
+      "title": "GaAlAs LED 的发射波长范围",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76",
+        "pdfPage": 20,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 231",
+        "pdfPage": 20,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据材料组分 x 的范围和禁带宽度公式，求短波长 LED 能覆盖的波长范围。",
+      "givens": [
+        "Eg(eV)=1.424+1.266x+0.266x²。",
+        "0≤x≤0.37。"
+      ],
+      "targets": [
+        "禁带宽度范围",
+        "发射波长范围"
+      ],
+      "formulas": [
+        {
+          "name": "禁带宽度",
+          "tex": "E_g=1.424+1.266x+0.266x^2",
+          "note": ""
+        },
+        {
+          "name": "波长换算",
+          "tex": "\\lambda(\\mu m)=\\frac{1.24}{E_g(\\mathrm{eV})}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "x=0 时 Eg_min=1.424 eV。",
+        "x=0.37 时 Eg_max≈1.93 eV。",
+        "λ 与 Eg 成反比，因此 λ_min=1.24/1.93≈0.64 μm，λ_max=1.24/1.424≈0.87 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "禁带宽度范围",
+          "value": "1.424～1.93 eV"
+        },
+        {
+          "name": "波长范围",
+          "value": "0.64～0.87 μm"
+        }
+      ],
+      "pitfalls": [
+        "先求 Eg 的最大值和最小值，再换算波长；波长顺序与 Eg 相反。",
+        "x 是材料组分，不是波长。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 231。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-12": {
+      "id": "3-12",
+      "chapter": "第三章｜通信用光器件",
+      "title": "LED 光纤输出功率与最高调制频率",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 76–77",
+        "pdfPage": 21,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 231–232",
+        "pdfPage": 21,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据 LED 的材料参数、工作电流、耦合效率和光纤损耗，求光纤输出功率与链路最高调制频率。",
+      "givens": [
+        "Eg=0.9 eV，T=320 K，τr=0.5 ns，驱动电流 70 mA，内量子效率 ηi=45%。",
+        "光纤 n₁=1.48、n₂=1.47，α=0.3 dB/km，L=30 km，耦合效率 1%。",
+        "教材参考答案需查教材 p56 图 3.16，70 mA 对应 LED 发光功率约 3 mW。"
+      ],
+      "targets": [
+        "光纤输出功率",
+        "最高调制频率"
+      ],
+      "formulas": [
+        {
+          "name": "光纤损耗",
+          "tex": "P_{out}=P_{launch}\\times10^{-\\alpha L/10}",
+          "note": ""
+        },
+        {
+          "name": "有效载流子寿命",
+          "tex": "\\tau_e=\\eta_i\\tau_r",
+          "note": ""
+        },
+        {
+          "name": "3 dB 调制频率",
+          "tex": "f_{3\\mathrm{dB}}=\\frac{1}{2\\pi\\tau_e}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "由图 3.16 读取 LED 发光功率约 3 mW。",
+        "耦合效率 1%，入纤功率为 3 mW×1%=0.03 mW。",
+        "30 km 光纤损耗为 0.3×30=9 dB，输出功率为 0.03 mW×10^(−9/10)≈3.8 μW。",
+        "τe=0.45×0.5 ns=0.225 ns。",
+        "f3dB=1/(2πτe)≈707 MHz，按教材取约 700 MHz。"
+      ],
+      "answerChecks": [
+        {
+          "name": "光纤输出功率",
+          "value": "3.8 μW"
+        },
+        {
+          "name": "最高调制频率",
+          "value": "约 700 MHz"
+        }
+      ],
+      "pitfalls": [
+        "耦合效率 1% 是功率比例，不是 1 dB。",
+        "本题 LED 发光功率要从教材图 3.16 读取，不能只凭 Eg 和驱动电流自行推断。",
+        "有效寿命要用 ηiτr，不是直接用 τr。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 76–77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 231–232。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-14": {
+      "id": "3-14",
+      "chapter": "第三章｜通信用光器件",
+      "title": "LED 耦合效率与 NA 平方关系",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 22,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 232–233",
+        "pdfPage": 22,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "利用朗伯型 LED 的耦合功率表达式，证明耦合效率与数值孔径平方成正比，并计算耦合功率和效率。",
+      "givens": [
+        "a=25 μm，n₁=1.50，n₂=1.478。",
+        "辐射亮度 B=200 W/(cm²·sr)，外界为空气。"
+      ],
+      "targets": [
+        "证明 ηc∝NA²",
+        "耦合功率 P_fiber",
+        "耦合效率 ηc"
+      ],
+      "formulas": [
+        {
+          "name": "数值孔径",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}=n_0\\sin\\theta_{\\max}",
+          "note": ""
+        },
+        {
+          "name": "耦合效率",
+          "tex": "\\eta_c=\\frac{P_{fiber}}{P_{LED}}=\\frac{NA^2}{n_0^2}",
+          "note": ""
+        },
+        {
+          "name": "耦合功率",
+          "tex": "P_{fiber}=\\frac{1}{2}\\pi B a^2\\sin^2\\theta_{\\max}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "NA²=1.50²−1.478²=0.065516，因此空气中 ηc≈0.065516，即 6.55%。",
+        "将 a=25 μm=2.5×10⁻³ cm、B=200 W/(cm²·sr) 代入耦合功率式，得到约 1.286×10⁻⁴ W。",
+        "因为 n₀ 为常数，ηc=NA²/n₀²，所以 ηc 与 NA² 成正比。"
+      ],
+      "answerChecks": [
+        {
+          "name": "NA²",
+          "value": "0.065516"
+        },
+        {
+          "name": "耦合效率",
+          "value": "6.55%"
+        },
+        {
+          "name": "按单位换算复算的耦合功率",
+          "value": "1.286×10⁻⁴ W"
+        },
+        {
+          "name": "教材印刷答案",
+          "value": "1.286×10⁻⁸ W"
+        }
+      ],
+      "pitfalls": [
+        "a=25 μm 要换算为 0.0025 cm，因为 B 的面积单位是 cm²。",
+        "ηc 是无量纲比例，不能直接写成 W。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 232–233。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ],
+      "warning": "教材参考答案印刷耦合功率为 1.286×10⁻⁸ W；按题给 B 的单位 W/(cm²·sr) 和 a=25 μm=2.5×10⁻³ cm 代入同一公式，结果为约 1.286×10⁻⁴ W，存在 10⁴ 倍差异，疑似单位换算错误。"
+    },
+    "3-15": {
+      "id": "3-15",
+      "chapter": "第三章｜通信用光器件",
+      "title": "PIN 光电二极管量子效率、光电流与截止波长",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 23,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 233",
+        "pdfPage": 23,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据每三个入射光子产生一个电子空穴对，计算量子效率、输出光电流和长波长截止点。",
+      "givens": [
+        "每 3 个入射光子产生 1 个电子空穴对，所有电子均被收集。",
+        "λ=0.8 μm，接收功率 P=10⁻⁷ W；GaAs Eg=1.424 eV。"
+      ],
+      "targets": [
+        "量子效率 η",
+        "平均输出光电流 Ip",
+        "长波长截止点 λc"
+      ],
+      "formulas": [
+        {
+          "name": "量子效率",
+          "tex": "\\eta=\\frac{\\text{产生的电子数}}{\\text{入射光子数}}",
+          "note": ""
+        },
+        {
+          "name": "光电流",
+          "tex": "I_p=\\frac{\\eta P e\\lambda}{hc}",
+          "note": ""
+        },
+        {
+          "name": "截止波长",
+          "tex": "\\lambda_c(\\mu m)=\\frac{1.24}{E_g(\\mathrm{eV})}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "η=1/3≈33.3%。",
+        "Ip=(1/3)×10⁻⁷×1.602×10⁻¹⁹×0.8×10⁻⁶/(6.626×10⁻³⁴×3×10⁸)≈2.15×10⁻⁸ A。",
+        "λc=1.24/1.424≈0.87 μm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "量子效率",
+          "value": "33.3%"
+        },
+        {
+          "name": "平均光电流",
+          "value": "2.15×10⁻⁸ A"
+        },
+        {
+          "name": "截止波长",
+          "value": "0.87 μm"
+        }
+      ],
+      "pitfalls": [
+        "量子效率是比例，不是百分数形式代入前的数值 33.3。",
+        "功率单位 W、波长单位 m，最终电流单位 A。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 233。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-16": {
+      "id": "3-16",
+      "chapter": "第三章｜通信用光器件",
+      "title": "APD 的 3 dB 带宽、输出电流与噪声",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 24,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 233–234",
+        "pdfPage": 24,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据 APD 的波长、量子效率、增益和渡越时间，计算带宽、输出光电流及指定带宽下的总均方根噪声电流。",
+      "givens": [
+        "λ=1.55 μm，η=0.3，增益 G=100，渡越时间 τd=10 ps。",
+        "接收功率 P=0.1 μW，噪声带宽 B=10 MHz。"
+      ],
+      "targets": [
+        "3 dB 带宽",
+        "APD 输出光电流",
+        "总均方根噪声电流"
+      ],
+      "formulas": [
+        {
+          "name": "3 dB 带宽",
+          "tex": "f_{3\\mathrm{dB}}\\approx\\frac{0.42}{\\tau_d}",
+          "note": ""
+        },
+        {
+          "name": "APD 输出电流",
+          "tex": "I_{APD}=G\\eta\\frac{Pe\\lambda}{hc}",
+          "note": ""
+        },
+        {
+          "name": "总噪声电流",
+          "tex": "i_{rms}=\\sqrt{i_{shot}^2+i_{thermal}^2}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "f3dB=0.42/(10 ps)=42 GHz。",
+        "I_APD=100×0.3×0.1 μW×e×1.55 μm/(hc)≈3.74 μA。",
+        "按教材表 3.4 取暗电流 15 nA、附加噪声指数等参数，计算总均方根噪声电流约 1.3×10⁻⁷ A。"
+      ],
+      "answerChecks": [
+        {
+          "name": "3 dB 带宽",
+          "value": "42 GHz"
+        },
+        {
+          "name": "APD 输出电流",
+          "value": "3.74 μA"
+        },
+        {
+          "name": "总均方根噪声电流",
+          "value": "1.3×10⁻⁷ A"
+        }
+      ],
+      "pitfalls": [
+        "渡越时间要换成秒后代入。",
+        "APD 输出电流要乘雪崩增益 G。",
+        "噪声功率/均方值先相加，最后再开平方；需按教材表格取参数。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 233–234。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-17": {
+      "id": "3-17",
+      "chapter": "第三章｜通信用光器件",
+      "title": "由响应度求 PIN 光电二极管量子效率",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 25,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 234",
+        "pdfPage": 25,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "已知 PIN 光电二极管在 1.3 μm 时的响应度，反求量子效率。",
+      "givens": [
+        "λ=1.3 μm，响应度 R=0.6 A/W。"
+      ],
+      "targets": [
+        "量子效率 η"
+      ],
+      "formulas": [
+        {
+          "name": "响应度",
+          "tex": "R=\\frac{\\eta e\\lambda}{hc}",
+          "note": ""
+        },
+        {
+          "name": "量子效率",
+          "tex": "\\eta=\\frac{Rhc}{e\\lambda}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "η=0.6×6.626×10⁻³⁴×3×10⁸/(1.602×10⁻¹⁹×1.3×10⁻⁶)。",
+        "得到 η≈0.574，即 57.4%。"
+      ],
+      "answerChecks": [
+        {
+          "name": "量子效率",
+          "value": "57.4%"
+        }
+      ],
+      "pitfalls": [
+        "R 的单位是 A/W，λ 要用 m。",
+        "η 是 0～1 之间的比例，最后再换成百分数。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 234。"        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-18": {
+      "id": "3-18",
+      "chapter": "第三章｜通信用光器件",
+      "title": "由激光器功率求每秒光子数",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 26,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 234",
+        "pdfPage": 26,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "已知激光器工作波长和连续输出功率，计算每秒发生的受激跃迁数。",
+      "givens": [
+        "λ=0.5 μm，输出连续功率 P=1 W。"
+      ],
+      "targets": [
+        "每秒光子数（受激跃迁数）"
+      ],
+      "formulas": [
+        {
+          "name": "单个光子能量",
+          "tex": "E=\\frac{hc}{\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "光子数率",
+          "tex": "\\dot N=\\frac{P}{E}=\\frac{P\\lambda}{hc}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "E=hc/λ≈3.978×10⁻¹⁹ J。",
+        "每秒输出能量为 1 W×1 s=1 J。",
+        "N_dot=1/(3.978×10⁻¹⁹)≈2.5×10¹⁸ 个/s。"
+      ],
+      "answerChecks": [
+        {
+          "name": "光子能量",
+          "value": "3.978×10⁻¹⁹ J"
+        },
+        {
+          "name": "每秒光子数",
+          "value": "约 2.5×10¹⁸ 个/s"
+        }
+      ],
+      "pitfalls": [
+        "连续功率 W 等于 J/s。",
+        "题目求每秒粒子数，最后结果要写成 个/s。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 234。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-20": {
+      "id": "3-20",
+      "chapter": "第三章｜通信用光器件",
+      "title": "粒子数反转与光放大条件",
+      "type": "概念题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 27,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 234",
+        "pdfPage": 27,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "解释粒子数反转的含义，以及在什么条件下激活物质能够实现光放大。",
+      "givens": [
+        "概念题，无数值已知条件。"
+      ],
+      "targets": [
+        "粒子数反转的定义",
+        "实现光放大的条件"
+      ],
+      "formulas": [],
+      "steps": [
+        "正常热平衡时，低能级粒子数通常多于高能级粒子数，入射光容易被吸收。",
+        "通过外部泵浦等方式使高能级粒子数超过低能级粒子数，即 N₂>N₁，称为粒子数反转。",
+        "光通过具有粒子数反转分布的激活物质时，受激辐射占优势，可以实现光放大。"
+      ],
+      "answerChecks": [
+        {
+          "name": "核心条件",
+          "value": "N₂>N₁"
+        }
+      ],
+      "pitfalls": [
+        "不要把粒子数反转理解为“所有粒子都在高能级”。",
+        "光放大需要粒子数反转分布。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 234。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-24": {
+      "id": "3-24",
+      "chapter": "第三章｜通信用光器件",
+      "title": "雪崩倍增效应",
+      "type": "概念题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 28,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 235",
+        "pdfPage": 28,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "解释 APD 中雪崩倍增效应的形成过程。",
+      "givens": [
+        "概念题，无数值已知条件。"
+      ],
+      "targets": [
+        "雪崩倍增效应的形成机理"
+      ],
+      "formulas": [],
+      "steps": [
+        "APD 加较高反向偏压后，PN 结内部形成高电场区。",
+        "光生电子空穴对进入高场区后被加速，获得较高动能。",
+        "高能载流子与晶格原子碰撞并发生碰撞电离，产生新的电子空穴对。",
+        "新载流子继续被加速并发生碰撞电离，形成链式倍增，反向光电流显著增大。"
+      ],
+      "answerChecks": [
+        {
+          "name": "核心过程",
+          "value": "高场加速 → 碰撞电离 → 二次载流子 → 连锁倍增"
+        }
+      ],
+      "pitfalls": [
+        "雪崩倍增发生在高反向电场区。",
+        "不要把雪崩倍增与普通光电转换混为一谈。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 235。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-25": {
+      "id": "3-25",
+      "chapter": "第三章｜通信用光器件",
+      "title": "PIN 光电二极管在不同波长下的响应度",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 29,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 235–236",
+        "pdfPage": 29,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "已知 PIN 光电二极管的量子效率，计算两个波长下的响应度，并解释 1.55 μm 处灵敏度较高的原因。",
+      "givens": [
+        "量子效率 η=80%。",
+        "波长分别为 1.3 μm 和 1.55 μm。"
+      ],
+      "targets": [
+        "两个波长下的响应度 R",
+        "解释波长变化对响应度的影响"
+      ],
+      "formulas": [
+        {
+          "name": "响应度",
+          "tex": "R=\\frac{\\eta e\\lambda}{hc}\\approx\\frac{\\eta\\lambda}{1.24}\\;(\\mathrm{A/W})",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "η=0.8。",
+        "1.3 μm：R≈0.8×1.3/1.24≈0.84 A/W。",
+        "1.55 μm：R≈0.8×1.55/1.24≈1.00 A/W。",
+        "量子效率相同时，R 与 λ 成正比，因此 1.55 μm 处响应度更高。"
+      ],
+      "answerChecks": [
+        {
+          "name": "1.3 μm 响应度",
+          "value": "0.84 A/W"
+        },
+        {
+          "name": "1.55 μm 响应度",
+          "value": "1.00 A/W"
+        }
+      ],
+      "pitfalls": [
+        "η=80% 要写成 0.8 代入。",
+        "波长用 μm 时，公式中的常数 1.24 对应 A/W。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 235–236。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "3-26": {
+      "id": "3-26",
+      "chapter": "第三章｜通信用光器件",
+      "title": "光检测过程中的噪声类型",
+      "type": "概念题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 77",
+        "pdfPage": 30,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 236",
+        "pdfPage": 30,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "归纳光检测器在光检测过程中的主要噪声来源。",
+      "givens": [
+        "概念题，无数值已知条件。"
+      ],
+      "targets": [
+        "光检测器主要噪声类型及来源"
+      ],
+      "formulas": [],
+      "steps": [
+        "散粒噪声：由光生信号电流和暗电流中的载流子随机运动产生。",
+        "APD 还存在雪崩倍增引入的附加噪声。",
+        "热噪声：由负载电阻及前置放大器电阻中的热运动产生。",
+        "有信号光时重点考虑量子/散粒噪声和热噪声；无信号光时重点考虑暗电流噪声和热噪声。"
+      ],
+      "answerChecks": [
+        {
+          "name": "主要噪声",
+          "value": "信号散粒噪声、暗电流噪声、APD 雪崩附加噪声、热噪声"
+        }
+      ],
+      "pitfalls": [
+        "散粒噪声与载流子随机到达有关；热噪声与电阻热运动有关。",
+        "APD 比 PIN 多出雪崩倍增附加噪声。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 77。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 236。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-2": {
+      "id": "5-2",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "SDH 特点与 AU-PTR 的作用",
+      "type": "概念题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 121",
+        "pdfPage": 31,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 238–239",
+        "pdfPage": 31,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "概述 SDH 相比 PDH 的主要特点，并解释 SDH 帧中 AU-PTR 的含义和作用。",
+      "givens": [
+        "概念题，无数值已知条件。"
+      ],
+      "targets": [
+        "SDH 的主要特点",
+        "AU-PTR 的含义与作用"
+      ],
+      "formulas": [],
+      "steps": [
+        "SDH 采用世界统一的标准速率等级和统一网络节点接口。",
+        "光接口标准化，便于不同厂商设备互通。",
+        "帧中有丰富的开销字节，便于运行、维护和管理。",
+        "同步字节复用使低速支路上下电路更灵活，DXC 提高网络调度能力。",
+        "AU-PTR 是管理单元指针，用于指示载荷包络首字节在帧中的准确位置，并跟踪小频差导致的载荷位置漂移。"
+      ],
+      "answerChecks": [
+        {
+          "name": "AU-PTR",
+          "value": "管理单元指针，定位 VC 载荷在 AU 帧中的起始位置"
+        }
+      ],
+      "pitfalls": [
+        "AU-PTR 不是载荷数据本身，而是指示载荷位置的指针。",
+        "回答 SDH 特点时要覆盖速率等级、接口、开销、复用和网络管理。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 121。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 238–239。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-4": {
+      "id": "5-4",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "损耗限制的中继距离",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 121",
+        "pdfPage": 32,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 239–240",
+        "pdfPage": 32,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据发射功率、接收灵敏度、系统余量、连接器损耗和单位长度损耗，计算损耗限制的最大中继距离。",
+      "givens": [
+        "Pt=−3 dBm，Pr=−38 dBm，系统余量 Me=4 dB。",
+        "连接器损耗 0.5 dB/对；接头损耗 0.05 dB/km；光纤衰减 0.4 dB/km；光纤损耗余量 0.05 dB/km。"
+      ],
+      "targets": [
+        "损耗限制的最大中继距离 L"
+      ],
+      "formulas": [
+        {
+          "name": "损耗限制距离",
+          "tex": "L_{loss}=\\frac{P_t-P_r-2\\alpha_c-M_e}{\\alpha_f+\\alpha_s+\\alpha_m}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "可用功率预算：Pt−Pr=−3−(−38)=35 dB。",
+        "连接器损耗按发送、接收端一对计：2αc=1 dB。",
+        "分子=35−1−4=30 dB；分母=0.4+0.05+0.05=0.50 dB/km。",
+        "L=30/0.50=60 km。"
+      ],
+      "answerChecks": [
+        {
+          "name": "损耗限制中继距离",
+          "value": "60 km"
+        }
+      ],
+      "pitfalls": [
+        "dBm 相减得到 dB 预算。",
+        "连接器损耗是 0.5 dB/对，公式中的 2αc 表示两端连接损耗。",
+        "单位长度损耗项要全部相加。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 121。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 239–240。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-5": {
+      "id": "5-5",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "根据色散限制反求光源 RMS 谱宽",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 121",
+        "pdfPage": 33,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 240",
+        "pdfPage": 33,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "利用上一题得到的中继距离和线路码速率，反求多纵模激光器所需的 RMS 谱宽。",
+      "givens": [
+        "L=60 km，线路码传输速率 Fb=168 Mb/s。",
+        "色散系数 C₀=5 ps/(nm·km)，色散代价 ε=0.115。"
+      ],
+      "targets": [
+        "光源 RMS 谱宽 σλ"
+      ],
+      "formulas": [
+        {
+          "name": "色散限制距离",
+          "tex": "L_{disp}=\\frac{\\varepsilon\\times10^6}{F_b|C_0|\\sigma_\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "反求 RMS 谱宽",
+          "tex": "\\sigma_\\lambda=\\frac{\\varepsilon\\times10^6}{F_b|C_0|L}",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "将 ε=0.115、Fb=168、C₀=5、L=60 代入。",
+        "σλ=0.115×10⁶/(168×5×60)≈2.28 nm。"
+      ],
+      "answerChecks": [
+        {
+          "name": "RMS 谱宽",
+          "value": "2.28 nm"
+        }
+      ],
+      "pitfalls": [
+        "这里使用的是线路码传输速率 Fb，不要误用净业务速率。",
+        "色散代价 ε=0.115 按题目和教材口径代入。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 121。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 240。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-6": {
+      "id": "5-6",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "损耗与色散共同限制的最大中继距离",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 121–122",
+        "pdfPage": 34,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 240",
+        "pdfPage": 34,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "分别计算 565 Mb/s 单模系统的损耗限制距离和色散限制距离，最终取较小者。",
+      "givens": [
+        "传输速率 565 Mb/s，光纤损耗 0.1 dB/km。",
+        "5 个接头，每个 0.2 dB；Pt=−3 dBm，接收灵敏度 −46 dBm。",
+        "线路码型 5B6B，色散系数 2 ps/(km·nm)，光源谱宽 1.8 nm。",
+        "色散代价 1 dB，连接器损耗 1 dB（两端各一个），光纤损耗余量 0.1 dB/km，系统余量 5.5 dB。"
+      ],
+      "targets": [
+        "损耗限制距离 L_loss",
+        "色散限制距离 L_disp",
+        "实际最大中继距离"
+      ],
+      "formulas": [
+        {
+          "name": "损耗限制",
+          "tex": "L_{loss}=\\frac{P_t-P_r-2\\alpha_c-M_e-\\alpha_s}{\\alpha_f+\\alpha_m}",
+          "note": ""
+        },
+        {
+          "name": "5B6B 线路码速率",
+          "tex": "F_{line}=565\\times\\frac{6}{5}\\;\\mathrm{Mb/s}",
+          "note": ""
+        },
+        {
+          "name": "色散限制",
+          "tex": "L_{disp}=\\frac{\\varepsilon\\times10^6}{F_{line}|C_0|\\sigma_\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "实际最大距离",
+          "tex": "L_{\\max}=\\min(L_{loss},L_{disp})",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "按教材损耗预算代入，得到 L_loss≈212.5 km。",
+        "5B6B 线路码速率要乘 6/5，即 565×6/5 Mb/s。",
+        "代入 ε=0.115、C₀=2、σλ=1.8 nm，得到 L_disp≈47.1 km。",
+        "实际最大中继距离取两者较小值：47.1 km。"
+      ],
+      "answerChecks": [
+        {
+          "name": "损耗限制距离",
+          "value": "212.5 km"
+        },
+        {
+          "name": "色散限制距离",
+          "value": "47.1 km"
+        },
+        {
+          "name": "实际最大中继距离",
+          "value": "47.1 km"
+        }
+      ],
+      "pitfalls": [
+        "同时存在损耗和色散限制时，最终距离取较小值。",
+        "5B6B 线路码速率是净速率的 6/5，不要漏乘。",
+        "接头总损耗、连接器损耗、系统余量和光纤损耗余量不要重复或漏算。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 121–122。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 240。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-7": {
+      "id": "5-7",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "损耗与色散限制距离随数据速率变化",
+      "type": "计算题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 122",
+        "pdfPage": 35,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 240–241",
+        "pdfPage": 35,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "根据发射功率、光子数/比特要求、耦合损耗、光纤损耗和色散，计算 10 Mb/s、100 Mb/s 下的两类限制距离。",
+      "givens": [
+        "单模光纤色散 15 ps/(km·nm)，损耗 0.2 dB/km。",
+        "λ=1551 nm，发射平均功率 5 mW，谱宽 2 nm。",
+        "APD 平均需要 1000 个光子/比特；发射端与接收端耦合损耗合计 3 dB。",
+        "教材计算假设系统余量 Me=3 dB。"
+      ],
+      "targets": [
+        "10 Mb/s 与 100 Mb/s 的损耗限制距离",
+        "10 Mb/s 与 100 Mb/s 的色散限制距离",
+        "实际最大距离与数据速率关系"
+      ],
+      "formulas": [
+        {
+          "name": "接收灵敏度",
+          "tex": "P_{r,\\min}=10\\log_{10}\\left(\\frac{N_\\gamma h c R_b}{2\\lambda}\\right)",
+          "note": ""
+        },
+        {
+          "name": "损耗限制距离",
+          "tex": "L_{loss}=\\frac{P_t-P_r-2\\alpha_c-M_e}{\\alpha_f+\\alpha_s+\\alpha_m}",
+          "note": ""
+        },
+        {
+          "name": "色散限制距离",
+          "tex": "L_{disp}=\\frac{\\varepsilon\\times10^6}{R_b|C_0|\\sigma_\\lambda}",
+          "note": ""
+        },
+        {
+          "name": "实际距离",
+          "tex": "L_{\\max}=\\min(L_{loss},L_{disp})",
+          "note": ""
+        }
+      ],
+      "steps": [
+        "按每比特 1000 个光子计算接收灵敏度，并计入 3 dB 系统余量。",
+        "10 Mb/s：损耗限制约 314.5 km，色散限制约 383.3 km，因此最大距离约 314.5 km。",
+        "100 Mb/s：损耗限制约 264.5 km，色散限制约 38.3 km，因此最大距离约 38.3 km。",
+        "绘图时分别画出损耗限制、色散限制和两者较小值形成的实际最大距离曲线。"
+      ],
+      "answerChecks": [
+        {
+          "name": "10 Mb/s 损耗限制",
+          "value": "314.5 km"
+        },
+        {
+          "name": "10 Mb/s 色散限制",
+          "value": "383.3 km"
+        },
+        {
+          "name": "10 Mb/s 实际最大距离",
+          "value": "314.5 km"
+        },
+        {
+          "name": "100 Mb/s 损耗限制",
+          "value": "264.5 km"
+        },
+        {
+          "name": "100 Mb/s 色散限制",
+          "value": "38.3 km"
+        },
+        {
+          "name": "100 Mb/s 实际最大距离",
+          "value": "38.3 km"
+        }
+      ],
+      "pitfalls": [
+        "功率计算要把 mW 换算到 dBm。",
+        "光子数/比特决定接收灵敏度，数据速率变化会影响每比特能量。",
+        "实际距离取损耗限制和色散限制的较小值。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 122。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 240–241。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    },
+    "5-8": {
+      "id": "5-8",
+      "chapter": "第五章｜数字光纤通信系统",
+      "title": "PDH 与 SDH 的特点比较",
+      "type": "概念题",
+      "questionSource": {
+        "title": "教材原题扫描节选",
+        "bookPage": "教材印刷页 122",
+        "pdfPage": 36,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-questions-excerpts.pdf"
+      },
+      "answerSource": {
+        "title": "教材参考答案扫描节选",
+        "bookPage": "教材印刷页 241",
+        "pdfPage": 36,
+        "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/02_%E6%8C%87%E5%AE%9A%E9%A2%98%E7%9B%AE%E6%89%AB%E6%8F%8F/teacher-assigned-answers-excerpts.pdf"
+      },
+      "scope": "老师指定的 37 道大题之一",
+      "questionSummary": "简述 PDH 和 SDH 两种数字传输体制的主要特点。",
+      "givens": [
+        "概念题，无数值已知条件。"
+      ],
+      "targets": [
+        "PDH 的主要特点与局限",
+        "SDH 的主要特点与优势"
+      ],
+      "formulas": [],
+      "steps": [
+        "PDH：不同地区存在不同速率等级体系，国际互通困难；高次群异步复接，需要逐级码速调整；缺少统一光接口和足够的开销比特；网络调度和保护能力较弱。",
+        "SDH：具有世界统一的标准速率等级和统一网络节点接口；同步复用、按字节映射，上下低速支路更灵活；开销字节丰富，便于 OAM；可通过 DXC 灵活调度网络资源；可承载 PDH、ATM、IP 等业务。"
+      ],
+      "answerChecks": [
+        {
+          "name": "PDH 关键词",
+          "value": "多套速率体系、异步复接、逐级码速调整、接口不统一"
+        },
+        {
+          "name": "SDH 关键词",
+          "value": "统一速率、统一接口、同步复用、丰富开销、灵活调度"
+        }
+      ],
+      "pitfalls": [
+        "比较题要按 PDH 的不足对应 SDH 的改进来组织答案。",
+        "不要把 SDH 的同步复用说成异步复用。"
+      ],
+      "references": [
+        {
+          "label": "教材原题",
+          "detail": "《光纤通信（第二版）》印刷页 122。"
+        },
+        {
+          "label": "教材参考答案",
+          "detail": "《光纤通信（第二版）》印刷页 241。"
+        },
+        {
+          "label": "老师指定题目清单",
+          "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+        }
+      ]
+    }
+  }
+}
