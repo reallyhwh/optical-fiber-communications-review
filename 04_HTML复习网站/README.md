@@ -28,10 +28,14 @@
 5. 新增内容先核对教材页码、原题题号和答案页码，再更新网站。
 
 
+
 ## GitHub Pages
 
-当前仓库已准备手动部署工作流：`.github/workflows/pages.yml`。工作流只上传本目录，不上传仓库中的教材 PDF、课堂录音等原始资料。
+当前部署工作流：`.github/workflows/pages.yml`。它只发布本目录，不上传仓库中的其他目录。
 
-启用时在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions，再从 Actions 手动运行部署。首次成功后，可将触发方式改为 main 分支 push 自动部署。
+- `main` 分支的网站目录更新会自动触发部署。
+- 支持在 GitHub Actions 页面手动触发首次部署。
 
-注意：原始资料仓库包含教材扫描件、答案和课堂录音，应继续保持私有。若使用 GitHub Free，建议另建公开的站点仓库，只放本网站与自编笔记；不要直接把当前完整资料仓库公开。
+首次发布前需在 Settings → Pages → Build and deployment 中将 Source 设为 GitHub Actions。若使用 GitHub Free，还需先将仓库设为 Public。首次发布可从 Actions → Deploy review website → Run workflow 手动触发。
+
+目前仓库仍为 Private，GitHub 连接未提供更改仓库可见性或 Pages 设置的管理操作；因此首次发布仍待完成以上设置。
