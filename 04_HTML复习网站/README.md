@@ -21,7 +21,8 @@
 
 ## 内容维护原则
 
-1. 完整考试范围、课堂作业题库与 37 道指定大题分开维护；37 道指定题是明确的大题范围。\n2. 第一、四、七章全部知识，以及第二、三、五章未被 37 道指定题覆盖的知识，按填空 / 简答复习。
+1. 完整考试范围、课堂作业题库与 37 道指定大题分开维护；37 道指定题是明确的大题范围。
+2. 第一、四、七章全部知识，以及第二、三、五章未被 37 道指定题覆盖的知识，按填空 / 简答复习。
 3. 以老师划重点 PDF、课堂板书和作业题为主要依据；完整教材 PDF 作为补充，扫描件不完整处不猜。
 4. 自编例题必须明确标注，不冒充教材原题。
 5. 每节最后保留学习进度与参考资料。
@@ -31,11 +32,9 @@
 
 ## GitHub Pages
 
-当前部署工作流：`.github/workflows/pages.yml`。它只发布本目录，不上传仓库中的其他目录。
+- 网站地址：https://reallyhwh.github.io/optical-fiber-communications-review/
+- 发布目录：`04_HTML复习网站/`。
+- 工作流：`.github/workflows/pages.yml`。
+- 工作流监听 `main` 分支中网站目录的变更，自动部署；也保留手动触发入口。
 
-- `main` 分支的网站目录更新会自动触发部署。
-- 支持在 GitHub Actions 页面手动触发首次部署。
-
-首次发布前需在 Settings → Pages → Build and deployment 中将 Source 设为 GitHub Actions。若使用 GitHub Free，还需先将仓库设为 Public。首次发布可从 Actions → Deploy review website → Run workflow 手动触发。
-
-仓库已公开，GitHub Pages 已完成首次部署；后续修改本目录并推送到 main 分支会自动发布。
+仓库已设为 Public，GitHub Pages 已成功完成首次部署。后续更新网站文件并推送到 `main`，等待 Actions 工作流完成即可。
