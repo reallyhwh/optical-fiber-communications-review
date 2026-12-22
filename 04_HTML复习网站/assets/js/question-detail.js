@@ -97,7 +97,7 @@
     const toolbar = document.createElement("div");
     toolbar.className = "pdf-render-toolbar";
     const title = document.createElement("span");
-    title.textContent = source.title + (source.crops ? " · 本题裁剪图" : " · 教材印刷页 " + source.bookPage);
+    title.textContent = source.title + (source.crops ? " · 本题裁剪图" : " · " + source.bookPage);
     const status = document.createElement("span");
     status.className = "pdf-render-status";
     status.textContent = "正在加载扫描页…";
@@ -107,7 +107,7 @@
     canvasWrap.className = "pdf-render-canvas-wrap";
     const canvas = document.createElement("canvas");
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", source.title + (source.crops ? "，本题裁剪扫描图" : "，教材印刷页 " + source.bookPage));
+    canvas.setAttribute("aria-label", source.title + (source.crops ? "，本题裁剪扫描图" : "，" + source.bookPage));
     canvasWrap.appendChild(canvas);
     viewer.append(toolbar, canvasWrap);
     container.replaceChildren(viewer);
