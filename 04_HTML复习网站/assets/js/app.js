@@ -92,6 +92,7 @@
       '<label>邮箱地址<input type="email" data-auth-email autocomplete="email" placeholder="name@example.com" required></label>' +
       '<label>密码<input type="password" data-auth-password autocomplete="current-password" minlength="6" placeholder="至少 6 位" required></label>' +
       '<button class="auth-submit" type="submit" data-auth-submit>登录</button>' +
+      '<button class="auth-switch" type="button" data-auth-resend hidden>重新发送验证邮件</button>' +
       '<button class="auth-switch" type="button" data-auth-switch>没有账号？注册</button>' +
       '<p class="auth-message" data-auth-message role="status" aria-live="polite"></p>' +
     '</form>' +
@@ -110,6 +111,7 @@
   const authPassword = authDialog.querySelector("[data-auth-password]");
   const authSubmit = authDialog.querySelector("[data-auth-submit]");
   const authSwitch = authDialog.querySelector("[data-auth-switch]");
+  const authResend = authDialog.querySelector("[data-auth-resend]");
   const authMessage = authDialog.querySelector("[data-auth-message]");
   const configNote = authDialog.querySelector("[data-config-note]");
   const signedInPanel = authDialog.querySelector("[data-auth-signed-in]");
@@ -153,6 +155,7 @@
       : (hasCloud ? "使用邮箱和密码登录。首次使用请先注册账号。" : "当前网站暂时使用本机保存。完成 Supabase 配置后，其他用户即可注册独立账号。");
     configNote.hidden = hasCloud;
     authForm.hidden = hasUser || !hasCloud;
+    authResend.hidden = !hasCloud || hasUser || authMode !== "signup";
     signedInPanel.hidden = !hasUser;
     if (!hasCloud) {
       configNote.textContent = cloudError || "管理员尚未填写 Supabase 项目地址和 Publishable Key。网站内容仍可正常浏览；云端账号功能配置完成后启用。";
@@ -183,6 +186,34 @@
     authMode = authMode === "login" ? "signup" : "login";
     setAuthMessage("", false);
     renderAuthDialog();
+  });
+
+  authResend.addEventListener("click", async () => {
+    if (!supabaseClient) return;
+    const email = authEmail.value.trim().toLowerCase();
+    if (!email) {
+      setAuthMessage("请先填写注册邮箱。", true);
+      authEmail.focus();
+      return;
+    }
+    authResend.disabled = true;
+    setAuthMessage("正在重新发送验证邮件…", false);
+    try {
+      const result = await supabaseClient.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: new URL("../../", appScriptUrl).href }
+      });
+      if (result.error) {
+        setAuthMessage("发送失败：" + result.error.message, true);
+      } else {
+        setAuthMessage("验证邮件已重新发送。请查收最新邮件，旧邮件链接不要再使用。", false);
+      }
+    } catch (error) {
+      setAuthMessage("发送失败：" + (error && error.message ? error.message : "请稍后重试。"), true);
+    } finally {
+      authResend.disabled = false;
+    }
   });
 
   function activeProgressPrefix() {
@@ -400,7 +431,11 @@
     setAuthMessage(authMode === "login" ? "正在登录…" : "正在创建账号…", false);
     const result = authMode === "login"
       ? await supabaseClient.auth.signInWithPassword({ email, password })
-      : await supabaseClient.auth.signUp({ email, password });
+      : await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: new URL("../../", appScriptUrl).href }
+        });
     authSubmit.disabled = false;
 
     if (result.error) {
