@@ -40,4 +40,4 @@ for delete
 to authenticated
 using ((select auth.uid()) = user_id);
 
-grant select, insert, update, delete on public.learning_progress to authenticated;
+revoke all on table public.learning_progress from anon;\ngrant select, insert, update, delete on public.learning_progress to authenticated;
