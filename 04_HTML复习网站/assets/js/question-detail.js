@@ -107,7 +107,7 @@
     canvasWrap.className = "pdf-render-canvas-wrap";
     const canvas = document.createElement("canvas");
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", source.title + "，第 " + source.pdfPage + " 页");
+    canvas.setAttribute("aria-label", source.title + (source.crops ? "，本题裁剪扫描图" : "，第 " + source.pdfPage + " 页"));
     canvasWrap.appendChild(canvas);
     viewer.append(toolbar, canvasWrap);
     container.replaceChildren(viewer);
