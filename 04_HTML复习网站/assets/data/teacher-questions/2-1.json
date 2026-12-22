@@ -1,0 +1,91 @@
+{
+  "id": "2-1",
+  "chapter": "第二章｜光纤和光缆",
+  "title": "相对折射率差、数值孔径和最大模式时延差",
+  "type": "计算题",
+  "questionSource": {
+    "title": "教材《习题与思考题》原题扫描页",
+    "bookPage": "教材印刷页 45",
+    "pdfPage": 1,
+    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E4%B8%8E%E6%80%9D%E8%80%83%E9%A2%98.pdf"
+  },
+  "answerSource": {
+    "title": "教材《习题参考答案》原版答案扫描页",
+    "bookPage": "教材印刷页 219",
+    "pdfPage": 1,
+    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf"
+  },
+  "scope": "老师指定的 37 道大题之一",
+  "questionSummary": "给定光纤芯层、包层折射率等参数，计算相对折射率差、数值孔径和最大模式时延差。完整题干和数值以教材原题扫描页为准。",
+  "givens": [
+    "从教材原题中读取芯层折射率 n₁、包层折射率 n₂ 和光纤长度 L。",
+    "光速取 c = 3.0 × 10⁸ m/s；长度统一换算为 m。"
+  ],
+  "targets": [
+    "相对折射率差 Δ",
+    "数值孔径 NA",
+    "最大模式时延差 Δτmax"
+  ],
+  "formulas": [
+    {
+      "name": "相对折射率差 Δ",
+      "tex": "\\\\Delta=\\\\frac{n_1-n_2}{n_1}",
+      "note": "反映芯层和包层折射率的相对差异，无量纲。"
+    },
+    {
+      "name": "数值孔径 NA",
+      "tex": "NA=\\\\sqrt{n_1^2-n_2^2}\\\\approx n_1\\\\sqrt{2\\\\Delta}",
+      "note": "表示光纤接收光的能力；近似式适用于弱导条件。"
+    },
+    {
+      "name": "最大模式时延差 Δτmax",
+      "tex": "\\\\Delta\\\\tau_{\\\\max}\\\\approx\\\\frac{n_1L\\\\Delta}{c}",
+      "note": "弱导近似下的阶跃型多模光纤模式色散时延差。"
+    }
+  ],
+  "steps": [
+    "先从教材原题中找出 n₁、n₂ 和 L。注意 n₁ 是纤芯折射率，n₂ 是包层折射率，通常 n₁ > n₂。",
+    "计算相对折射率差：将 n₁、n₂ 代入 Δ = (n₁ − n₂) / n₁。结果是无量纲数；若题目要求百分数，再乘以 100%。",
+    "计算数值孔径：优先使用 NA = √(n₁² − n₂²)。若题目允许弱导近似，也可使用 NA ≈ n₁√(2Δ)。",
+    "计算最大模式时延差：使用 Δτmax ≈ n₁LΔ/c。先把 L 换算成 m，再代入 c = 3.0 × 10⁸ m/s。",
+    "检查单位：时延计算结果先得到 s，再乘以 10⁹ 转换为 ns；最后与教材参考答案核对。"
+  ],
+  "answerChecks": [
+    {
+      "name": "相对折射率差 Δ",
+      "value": "约 0.033"
+    },
+    {
+      "name": "数值孔径 NA",
+      "value": "约 0.384"
+    },
+    {
+      "name": "最大模式时延差 Δτmax",
+      "value": "约 1.92 ns"
+    }
+  ],
+  "pitfalls": [
+    "不要把芯层折射率 n₁ 和包层折射率 n₂ 写反。",
+    "Δ = (n₁ − n₂) / n₁ 是相对折射率差的定义式；弱导近似式不能不加说明地当作严格恒等式。",
+    "计算时延差时，L 必须与 c 的单位匹配；L 用 m，c 用 m/s。",
+    "不要把模式时延差、RMS 脉冲展宽和半高全宽混为一谈。"
+  ],
+  "references": [
+    {
+      "label": "教材原题",
+      "detail": "《光纤通信（第二版）》印刷页 45；原题扫描 PDF 第 1 页。"
+    },
+    {
+      "label": "教材参考答案",
+      "detail": "《光纤通信（第二版）》印刷页 219；参考答案扫描 PDF 第 1 页。"
+    },
+    {
+      "label": "老师指定题目清单",
+      "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
+    },
+    {
+      "label": "资料一致性核对表",
+      "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/04_%E8%B5%84%E6%96%99%E4%B8%80%E8%87%B4%E6%80%A7%E6%A0%B8%E5%AF%B9%E8%A1%A8.md"
+    }
+  ]
+}
