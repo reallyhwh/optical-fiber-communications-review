@@ -43,12 +43,23 @@
 本仓库含课堂录音、照片和教材扫描件，请保持私有，仅用于个人复习。
 
 
-## GitHub Pages 发布说明
 
-部署工作流位于 `.github/workflows/pages.yml`，当前仅支持手动触发，发布范围仅为 `04_HTML复习网站/`，不会把 `03_原始资料/` 目录作为网站文件发布。
+## GitHub Pages 部署
 
-启用步骤：仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions；然后在 Actions 中手动运行 Deploy review website。确认首次部署成功后，再将工作流改为监听 main 分支 push，实现自动更新。
+网站目录：`04_HTML复习网站/`。
 
-**公开前的隐私与版权检查：**当前仓库仍包含教材扫描 PDF、习题参考答案 PDF、课堂录音和板书照片，且这些文件存在于 Git 提交历史中。不能仅删除当前目录文件后就直接公开仓库；公开前需要先将原始资料与网站分离，并清理历史记录。建议原始资料仓库继续保持私有，另建只包含网站和自编复习笔记的公开仓库。
+部署工作流：`.github/workflows/pages.yml`。
 
-GitHub 官方说明：GitHub Free 的 Pages 需要公开仓库；Pro、Team、Enterprise 可从私有仓库发布，但 Pages 网站本身仍可被互联网公开访问。参考：[Pages 使用自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+- 监听 `main` 分支中 `04_HTML复习网站/**` 的更新，自动部署。
+- 保留 `workflow_dispatch`，可在 Actions 页面手动运行。
+- 发布范围只包括 HTML 网站目录。
+
+**首次发布还需要在 GitHub 仓库设置中完成：**
+
+1. 若使用 GitHub Free，将仓库可见性改为 **Public**（私有仓库 Pages 发布需要符合对应付费计划）。
+2. 打开 Settings → Pages → Build and deployment，将 Source 设为 **GitHub Actions**。
+3. 打开 Actions → Deploy review website → Run workflow，手动运行首次部署。
+
+首次部署成功后，后续更新网站目录并推送到 `main`，会自动重新发布。
+
+当前仓库仍为 Private；本次连接已提交自动部署工作流，但没有提供修改仓库可见性和 Pages 设置的管理权限，因此这两项设置及首次手动触发仍待在 GitHub 页面完成。
