@@ -72,3 +72,7 @@ html[data-theme="dark"] .scope-callout.exam-legend{
   color:#f1b47e;
   border-left-color:#d88b4b;
 }
+
+
+/* Exam calculation workflow guides */
+.exam-guide{margin:18px 0 20px;padding:15px 17px;border:1px solid var(--line);border-left:3px solid #e58a2b;background:#fffdf9}.exam-guide h3{margin:0 0 7px;font-size:16px;color:#8b4b12}.exam-guide h4{margin:15px 0 7px;font-size:13px;color:var(--text);font-weight:700}.exam-guide p{margin:6px 0}.exam-guide .guide-purpose{font-size:12px;color:var(--muted)}.exam-guide .table-wrap{margin:8px 0}.exam-guide table{font-size:12px}.exam-guide th{background:#fff4e8;color:#8b4b12}.exam-guide .guide-formulas{padding:8px 12px;background:#fbf8f6;border-left:2px solid #d5b49e}.exam-guide .guide-formulas p{text-align:center;margin:8px 0;overflow-x:auto}.exam-guide .guide-steps{padding-left:22px;margin:7px 0}.exam-guide .guide-steps li{padding:3px 0;font-size:12px;line-height:1.8}.exam-guide .formula-note{margin:6px 0;text-align:left}.exam-guide .note{margin:9px 0 0}
