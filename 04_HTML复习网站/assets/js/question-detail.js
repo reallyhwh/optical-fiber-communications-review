@@ -47,6 +47,48 @@
     status.textContent = "已显示教材扫描原页";
   };
 
+
+  const renderPdfCrops = async (container, canvas, status, source) => {
+    if (!window.pdfjsLib) throw new Error("PDF 阅读组件未加载，请刷新页面后重试。");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await window.pdfjsLib.getDocument({ url: source.url, withCredentials: false }).promise;
+    const scale = 2.4;
+    const availableWidth = Math.max(280, container.clientWidth - 26);
+    const crops = [];
+    for (const spec of source.crops) {
+      const pageNumber = Number(spec.page);
+      if (pageNumber < 1 || pageNumber > pdf.numPages) throw new Error("题目裁剪页码超出 PDF 页数范围。");
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale });
+      const temp = document.createElement("canvas");
+      temp.width = Math.ceil(viewport.width);
+      temp.height = Math.ceil(viewport.height);
+      await page.render({ canvasContext: temp.getContext("2d", { alpha: false }), viewport }).promise;
+      const sx = Math.round(spec.x * temp.width);
+      const sy = Math.round(spec.y * temp.height);
+      const sw = Math.round(spec.width * temp.width);
+      const sh = Math.round(spec.height * temp.height);
+      crops.push({ temp, sx, sy, sw, sh });
+    }
+    const gap = 18;
+    const outWidth = Math.max(...crops.map(c => c.sw));
+    const outHeight = crops.reduce((sum, c) => sum + c.sh, 0) + gap * (crops.length - 1);
+    canvas.width = outWidth;
+    canvas.height = outHeight;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, outWidth, outHeight);
+    let y = 0;
+    for (const crop of crops) {
+      ctx.drawImage(crop.temp, crop.sx, crop.sy, crop.sw, crop.sh, 0, y, crop.sw, crop.sh);
+      y += crop.sh + gap;
+    }
+    canvas.style.width = Math.min(availableWidth, outWidth / scale) + "px";
+    canvas.style.height = "auto";
+    status.textContent = "已裁剪，仅显示本题内容";
+  };
+
   const addPdf = (containerId, linkId, source) => {
     const container = $(containerId);
     const viewer = document.createElement("div");
@@ -55,7 +97,7 @@
     const toolbar = document.createElement("div");
     toolbar.className = "pdf-render-toolbar";
     const title = document.createElement("span");
-    title.textContent = source.title + " · 第 " + source.pdfPage + " 页";
+    title.textContent = source.title + (source.crops ? " · 本题裁剪图" : " · 第 " + source.pdfPage + " 页");
     const status = document.createElement("span");
     status.className = "pdf-render-status";
     status.textContent = "正在加载扫描页…";
@@ -77,7 +119,7 @@
     link.textContent = "打开原始 PDF 文件";
     $(linkId).replaceChildren(link);
 
-    renderPdfPage(viewer, canvas, status, source).catch((error) => {
+    (source.crops ? renderPdfCrops(viewer, canvas, status, source) : renderPdfPage(viewer, canvas, status, source)).catch((error) => {
       status.textContent = "扫描页加载失败";
       const message = document.createElement("div");
       message.className = "pdf-render-error";

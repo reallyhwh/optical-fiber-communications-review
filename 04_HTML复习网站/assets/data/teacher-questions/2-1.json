@@ -5,15 +5,40 @@
   "type": "计算题",
   "questionSource": {
     "title": "教材《习题与思考题》原题扫描页",
-    "bookPage": "教材印刷页 45",
+    "bookPage": "教材印刷页 45–46（仅显示 2-1）",
     "pdfPage": 1,
-    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E4%B8%8E%E6%80%9D%E8%80%83%E9%A2%98.pdf"
+    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E4%B8%8E%E6%80%9D%E8%80%83%E9%A2%98.pdf",
+    "crops": [
+      {
+        "page": 1,
+        "x": 0.1,
+        "y": 0.89,
+        "width": 0.81,
+        "height": 0.055
+      },
+      {
+        "page": 2,
+        "x": 0.08,
+        "y": 0.095,
+        "width": 0.84,
+        "height": 0.075
+      }
+    ]
   },
   "answerSource": {
     "title": "教材《习题参考答案》原版答案扫描页",
-    "bookPage": "教材印刷页 219",
+    "bookPage": "教材印刷页 219（仅显示 2-1）",
     "pdfPage": 1,
-    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf"
+    "url": "https://raw.githubusercontent.com/reallyhwh/optical-fiber-communications-review/main/03_%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/01_%E6%95%99%E6%9D%90/%E4%B9%A0%E9%A2%98%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf",
+    "crops": [
+      {
+        "page": 1,
+        "x": 0.08,
+        "y": 0.7,
+        "width": 0.84,
+        "height": 0.27
+      }
+    ]
   },
   "scope": "老师指定的 37 道大题之一",
   "questionSummary": "给定光纤芯层、包层折射率等参数，计算相对折射率差、数值孔径和最大模式时延差。完整题干和数值以教材原题扫描页为准。",
@@ -29,18 +54,18 @@
   "formulas": [
     {
       "name": "相对折射率差 Δ",
-      "tex": "\\\\Delta=\\\\frac{n_1-n_2}{n_1}",
-      "note": "反映芯层和包层折射率的相对差异，无量纲。"
+      "tex": "\\Delta=\\frac{n_1-n_2}{n_1}",
+      "note": "反映纤芯与包层折射率的相对差异，无量纲。"
     },
     {
       "name": "数值孔径 NA",
-      "tex": "NA=\\\\sqrt{n_1^2-n_2^2}\\\\approx n_1\\\\sqrt{2\\\\Delta}",
-      "note": "表示光纤接收光的能力；近似式适用于弱导条件。"
+      "tex": "NA=\\sqrt{n_1^2-n_2^2}",
+      "note": "表示光纤接收光的能力；本题按教材参考答案使用精确表达式。"
     },
     {
       "name": "最大模式时延差 Δτmax",
-      "tex": "\\\\Delta\\\\tau_{\\\\max}\\\\approx\\\\frac{n_1L\\\\Delta}{c}",
-      "note": "弱导近似下的阶跃型多模光纤模式色散时延差。"
+      "tex": "\\Delta\\tau_{\\max}\\approx\\frac{n_1L}{c}\\,NA",
+      "note": "本题参考答案直接代入 NA 计算，L 用 m、c 用 m/s，结果为 s。"
     }
   ],
   "steps": [
