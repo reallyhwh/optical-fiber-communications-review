@@ -40,3 +40,92 @@ html[data-theme="dark"] .site-nav{background:rgba(28,28,28,.97)}html[data-theme=
 html[data-theme="dark"] .auth-dialog{background:var(--paper);color:var(--ink)}
 html[data-theme="dark"] .auth-form input{background:var(--bg);color:var(--ink)}
 @media(max-width:760px){.account-trigger{font-size:11px;padding:4px 7px;max-width:140px}.auth-dialog{padding:18px}}
+
+
+/* Exam scope and practice blocks: orange is reserved for the teacher-designated 37 questions. */
+.scope-tag.exam-scope{
+  border-left-color:#df842f;
+  background:#fff3e5;
+  color:#985018;
+  font-weight:600;
+}
+.scope-callout.exam-legend{
+  border-left-color:#df842f;
+  background:#fff7ed;
+  color:#8f4a13;
+}
+.problem-example{
+  border:1px solid #edc58f;
+  border-left:3px solid #df842f;
+  border-radius:4px;
+  padding:14px 16px;
+  margin:18px 0;
+  background:#fffaf3;
+}
+.problem-example .problem-kicker{
+  color:#a45b1c;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+.problem-example .problem-statement{
+  padding:9px 12px;
+  margin:9px 0 12px;
+  background:rgba(223,132,47,.07);
+  border-radius:3px;
+  line-height:1.85;
+}
+.problem-example .solution-steps{
+  padding-left:22px;
+  margin:8px 0;
+}
+.problem-example .solution-steps li{margin:7px 0;line-height:1.85}
+.problem-example .answer-check{
+  margin-top:10px;
+  padding:9px 11px;
+  border-top:1px dashed #e7c79f;
+  font-weight:600;
+  color:#8f4a13;
+}
+.problem-example .source-note{
+  font-size:11px;
+  color:#8b7867;
+  margin:9px 0 0;
+}
+.practice-example{
+  border:1px solid var(--line);
+  border-left:2px solid #b9a18b;
+  border-radius:4px;
+  padding:12px 15px;
+  margin:16px 0;
+  background:#faf9f7;
+}
+.practice-example .practice-kicker{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  margin-bottom:5px;
+}
+.practice-example .practice-answer{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+  color:#666;
+  font-size:12px;
+}
+html[data-theme="dark"] .scope-tag.exam-scope,
+html[data-theme="dark"] .scope-callout.exam-legend{
+  background:#34291f;
+  color:#f0bb82;
+}
+html[data-theme="dark"] .problem-example{
+  background:#2b241e;
+  border-color:#745536;
+  border-left-color:#df842f;
+}
+html[data-theme="dark"] .problem-example .problem-statement{
+  background:rgba(223,132,47,.10);
+}
+html[data-theme="dark"] .problem-example .answer-check{color:#f0bb82}
+html[data-theme="dark"] .practice-example{background:#242424}
