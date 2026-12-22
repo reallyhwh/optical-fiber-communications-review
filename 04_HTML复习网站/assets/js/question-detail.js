@@ -130,6 +130,30 @@
     });
   };
 
+
+  const addImage = (containerId, linkId, source) => {
+    const container = $(containerId);
+    const viewer = document.createElement("figure");
+    viewer.className = "question-scan";
+    const img = document.createElement("img");
+    img.src = source.image;
+    img.alt = source.title + "，" + source.bookPage;
+    img.loading = "lazy";
+    viewer.appendChild(img);
+    container.replaceChildren(viewer);
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "打开对应教材 PDF 原始文件";
+    $(linkId).replaceChildren(link);
+  };
+
+  const renderSource = (containerId, linkId, source) => {
+    if (source.image) addImage(containerId, linkId, source);
+    else addPdf(containerId, linkId, source);
+  };
+
   const addListLinks = (container, items) => {
     container.replaceChildren();
     (items || []).forEach((item) => {
@@ -169,7 +193,7 @@
       $("question-summary").textContent = data.questionSummary;
       $("question-givens").textContent = "阅读提示：" + data.givens.join(" ");
 
-      addPdf("question-pdf", "question-pdf-link", data.questionSource);
+      renderSource("question-pdf", "question-pdf-link", data.questionSource);
       addTextItems($("known-list"), data.givens);
       addTextItems($("target-list"), data.targets);
 
@@ -191,7 +215,7 @@
       });
 
       $("answer-source-label").textContent = data.answerSource.title + " · " + data.answerSource.bookPage;
-      addPdf("answer-pdf", "answer-pdf-link", data.answerSource);
+      renderSource("answer-pdf", "answer-pdf-link", data.answerSource);
       addTextItems($("solution-steps"), data.steps);
 
       $("answer-checks").replaceChildren();
