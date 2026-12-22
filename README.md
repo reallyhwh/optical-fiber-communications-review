@@ -41,3 +41,14 @@
 `03_原始资料/01_教材/` 当前保留课堂划线扫描件、教材习题和参考答案。完整教材 PDF 尚未进入 GitHub 仓库。
 
 本仓库含课堂录音、照片和教材扫描件，请保持私有，仅用于个人复习。
+
+
+## GitHub Pages 发布说明
+
+部署工作流位于 `.github/workflows/pages.yml`，当前仅支持手动触发，发布范围仅为 `04_HTML复习网站/`，不会把 `03_原始资料/` 目录作为网站文件发布。
+
+启用步骤：仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions；然后在 Actions 中手动运行 Deploy review website。确认首次部署成功后，再将工作流改为监听 main 分支 push，实现自动更新。
+
+**公开前的隐私与版权检查：**当前仓库仍包含教材扫描 PDF、习题参考答案 PDF、课堂录音和板书照片，且这些文件存在于 Git 提交历史中。不能仅删除当前目录文件后就直接公开仓库；公开前需要先将原始资料与网站分离，并清理历史记录。建议原始资料仓库继续保持私有，另建只包含网站和自编复习笔记的公开仓库。
+
+GitHub 官方说明：GitHub Free 的 Pages 需要公开仓库；Pro、Team、Enterprise 可从私有仓库发布，但 Pages 网站本身仍可被互联网公开访问。参考：[Pages 使用自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
