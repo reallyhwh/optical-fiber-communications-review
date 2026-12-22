@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>老师指定考试大题｜光纤通信</title><link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.hero-note{border-left:4px solid #277f83;background:#eef7f7;padding:16px 18px;border-radius:8px;margin:18px 0}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.formula-card{border:1px solid #dce4ea;border-radius:12px;padding:16px;background:#fff}
+.formula-card h3{margin-top:0}
+.formula-line{font-family:Georgia,serif;font-size:1.04rem;background:#f5f7fa;border-radius:7px;padding:10px;margin:9px 0;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto}
+table{min-width:920px}
+.small{color:#667085}
+@media(max-width:700px){.hero-note{padding:12px}}
+</style></head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="eyebrow">Exam Scope · Teacher Assigned</div><h1>老师指定考试大题</h1><p class="lead">第二、三、五章作业题核对清单｜题目出处、参考答案页码、公式考点和答案校验值</p><nav class="top-nav"><a href="../index.html">复习主页</a><a href="../chapters/chapter-02.html">第二章知识</a><a href="chapter-02.html">第二章练习</a><a href="../review/formulas.html">公式速查</a></nav></div></header>
+<main><p class="breadcrumb"><a href="../index.html">首页</a> / 老师指定考试大题</p>
+<div class="hero-note"><strong>本次明确范围：37 道题。</strong> 第二章 16 道、第三章 15 道、第五章 6 道。题号来自老师布置作业截图，已与教材原题和书末参考答案逐项对照。后续讲解以这些题为主，不擅自扩展为整章刷题。</div>
+<section class="panel"><h2>教材版本与页码定位</h2><p>《光纤通信（第二版）》，刘增基、周洋溢、胡辽林、任光亮、周绮丽编著，西安电子科技大学出版社，2008 年。完整扫描件共 258 页，书末附《习题与思考题答案（参考）》。</p>
+<ul><li>第二章：原题 p.45–47；答案 p.219–228。</li><li>第三章：原题 p.76–77；答案 p.228–236。</li><li>第五章：原题 p.121–122；答案 p.238–241。</li></ul><p class="small">以上是教材印刷页码。PDF 物理页序与书本页码不同，已在清单中分别标注。</p></section>
+<h2>一、37 道指定作业题</h2>
+
+<section class="panel">
+  <span class="tag teal">第二章｜光纤和光缆</span>
+  <p class="small">原题：教材印刷页 45–47（本 PDF 第 55–57 页）；参考答案：教材印刷页 219–228（本 PDF 第 229–238 页）</p>
+  <div class="table-wrap"><table><thead><tr><th>题号</th><th>题目考查内容</th><th>答案页</th><th>公式/知识点</th><th>答案校验</th></tr></thead><tbody>
+  <tr><td><strong>2-1</strong></td><td>给定芯层、包层折射率，计算相对折射率差、数值孔径和最大模式时延差。</td><td>p.219</td><td>Δ、NA、Δτmax</td><td>Δ≈0.033；NA≈0.384；Δτmax≈1.92 ns</td></tr><tr><td><strong>2-2</strong></td><td>求 LP01、LP02、LP11、LP12 模的截止波长，并计算归一化频率和模式数。</td><td>p.220</td><td>λc、Vc、V、M≈V²/2</td><td>LP11≈11.28 μm；LP02≈7.084 μm；LP12≈4.918 μm；V≈27.14；N≈368.29</td></tr><tr><td><strong>2-3</strong></td><td>根据单模条件，分别求允许的最大芯半径和给定芯半径时的相对折射率差。</td><td>p.220</td><td>V≤2.405；a_max；Δ_max</td><td>a≤0.501 μm；Δ≤0.0016</td></tr><tr><td><strong>2-8</strong></td><td>阶跃光纤浸在水中时求最大接收角；置于空气中时求 NA。</td><td>p.221</td><td>斯涅尔定律、NA、θmax</td><td>水中最大接收角≈13°；空气中 NA≈0.30</td></tr><tr><td><strong>2-9</strong></td><td>求阶跃光纤的 NA、子午光线最大时延差，以及去掉包层后的 NA 和时延差。</td><td>p.221–222</td><td>NA≈n1√(2Δ)；Δτmax</td><td>NA≈0.212；Δτ≈50 ns；裸纤 NA≈1.118；Δτ≈2.5 μs</td></tr><tr><td><strong>2-10</strong></td><td>在三个工作波长下，求满足单模传输的最大纤芯半径。</td><td>p.222</td><td>V≤2.405；a_max=2.405λ/(2πNA)</td><td>0.85/1.31 μm 时 a≤2.164 μm；1.55 μm 时 a≤3.36 μm</td></tr><tr><td><strong>2-11</strong></td><td>比较阶跃型和抛物线渐变型光纤的模式数，并分析波长变化的影响。</td><td>p.222</td><td>V=2πaNA/λ；M阶跃≈V²/2；M渐变≈V²/4</td><td>0.85 μm：约722、361；1.31 μm：约313、156</td></tr><tr><td><strong>2-12</strong></td><td>根据芯层、包层折射率，求在指定波段满足单模传输的最大芯径。</td><td>p.223</td><td>截止波长；λ≥λc；2a_max</td><td>最大芯径≈9.53 μm</td></tr><tr><td><strong>2-14</strong></td><td>给定长度、NA 和芯层折射率，计算多模阶跃光纤带宽。</td><td>p.223–224</td><td>Δτ≈L·NA²/(2n1c)；B3dB=441/Δτ(ns)</td><td>带宽≈0.426 MHz</td></tr><tr><td><strong>2-16</strong></td><td>根据芯层、包层及外界折射率，求 NA 和最大入射角。</td><td>p.224</td><td>NA=√(n1²−n2²)；θmax=arcsin(NA/n0)</td><td>NA≈0.2425；θmax≈14.03°</td></tr><tr><td><strong>2-17</strong></td><td>根据芯层、包层折射率，计算相对折射率差和数值孔径。</td><td>p.224</td><td>Δ=(n1−n2)/n1；NA=√(n1²−n2²)</td><td>Δ≈0.0333；NA≈0.3841</td></tr><tr><td><strong>2-18</strong></td><td>给定芯层折射率、相对折射率差、芯半径和波长，求 V 与模式数。</td><td>p.224–225</td><td>V=2πaNA/λ；M≈V²/2</td><td>V≈33.2；M≈551.12</td></tr><tr><td><strong>2-19</strong></td><td>由 850 nm 下的模式数和 NA 反求芯径，再求 1310/1550 nm 下的模式数。</td><td>p.225</td><td>M≈V²/2；V=2πaNA/λ；M∝1/λ²</td><td>芯半径≈30 μm；1310 nm 模式数≈414.72；1550 nm≈295.78</td></tr><tr><td><strong>2-21</strong></td><td>根据单模条件，求最大芯半径；或在芯半径已知时反求 Δ。</td><td>p.226</td><td>V≤2.405；反解 a 或 Δ</td><td>a≤0.5015 μm；Δ≤0.0016</td></tr><tr><td><strong>2-23</strong></td><td>两种波长的光信号同时传输，计算不同距离处的输出功率。</td><td>p.226–227</td><td>Pout=Pin·10^(−αL/10)；总损耗 αL</td><td>1300 nm：8/20 km≈49.67/9.46 μW；1550 nm：≈57.54/25.12 μW</td></tr><tr><td><strong>2-25</strong></td><td>求模式间最大时延差、均方根脉冲展宽和带宽距离积。</td><td>p.227–228</td><td>Δτmax；σ=Δτ/2.355；B=441/Δτ(ns)；BL</td><td>Δτ≈251 ns；σ≈106.6 ns；B≈1.76 MHz；BL≈8.8 MHz·km</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="panel">
+  <span class="tag teal">第三章｜通信用光器件</span>
+  <p class="small">原题：教材印刷页 76–77（本 PDF 第 86–87 页）；参考答案：教材印刷页 228–236（本 PDF 第 238–246 页）</p>
+  <div class="table-wrap"><table><thead><tr><th>题号</th><th>题目考查内容</th><th>答案页</th><th>公式/知识点</th><th>答案校验</th></tr></thead><tbody>
+  <tr><td><strong>3-2</strong></td><td>由 GaAs 禁带宽度求激光器辐射光的频率和波长。</td><td>p.228</td><td>Eg=hf=hc/λ；λ(μm)=1.24/Eg(eV)</td><td>f≈3.44×10^8 MHz；λ≈0.87 μm</td></tr><tr><td><strong>3-5</strong></td><td>计算 1 μm 光子的能量，以及 1 MHz、1000 MHz 电磁波的能量。</td><td>p.229</td><td>E=hf=hc/λ</td><td>1 μm 光子能量≈1.9884×10⁻¹⁹ J</td></tr><tr><td><strong>3-9</strong></td><td>根据 GaAs、InGaAsP 的禁带宽度求半导体激光器发射波长。</td><td>p.230</td><td>λ(μm)=1.24/Eg(eV)</td><td>GaAs≈0.867 μm；InGaAsP≈1.29 μm</td></tr><tr><td><strong>3-10</strong></td><td>求箱式谐振腔允许的纵模数量，以及纵模波长间隔。</td><td>p.230–231</td><td>谐振腔模式条件；相邻纵模 Δλ≈λ²/(2nl)</td><td>允许纵模数≈910；波长间隔≈1.45 nm</td></tr><tr><td><strong>3-11</strong></td><td>根据 Ga₁₋ₓAlₓAs 的组分 x 和禁带宽度公式，求 LED 覆盖的波长范围。</td><td>p.231</td><td>Eg=1.424+1.266x+0.266x²；λ=1.24/Eg</td><td>覆盖波长约 0.64–0.87 μm</td></tr><tr><td><strong>3-12</strong></td><td>计算 LED 输出到光纤后的功率，以及 LED 的最高调制频率。</td><td>p.231–232</td><td>NA、耦合效率、光纤损耗；τe=ηiτr；fc=1/(2πτe)</td><td>光纤输出功率≈3.8 μW；最高频率≈700 MHz</td></tr><tr><td><strong>3-14</strong></td><td>根据朗伯型 LED 的辐射分布，求耦合功率和耦合效率，证明 ηc 与 NA² 成正比。</td><td>p.232–233</td><td>PLED=πBa²/2；ηc=Pfiber/PLED=NA²/n0²</td><td>Pfiber≈1.286×10⁻⁸ W；ηc≈0.065516（约6.55%）</td></tr><tr><td><strong>3-15</strong></td><td>计算 GaAs PIN 光电二极管的量子效率、输出光电流和截止波长。</td><td>p.233</td><td>η=光生电子数/入射光子数；Ip=ηPeλ/(hc)；λc=1.24/Eg</td><td>η≈33.3%；Ip≈2.15×10⁻⁸ A；λc≈0.87 μm</td></tr><tr><td><strong>3-16</strong></td><td>计算 APD 的 3 dB 带宽、输出光电流和总均方根噪声电流。</td><td>p.233–234</td><td>f3dB≈0.42/τd；IAPD=GηPeλ/(hc)；噪声均方根公式</td><td>带宽≈42 GHz；IAPD≈3.74 μA；irms≈1.3×10⁻⁷ A</td></tr><tr><td><strong>3-17</strong></td><td>根据光电二极管响应度求量子效率。</td><td>p.234</td><td>R=ηeλ/(hc)；η=Rhc/(eλ)</td><td>η≈57.4%</td></tr><tr><td><strong>3-18</strong></td><td>根据激光器输出功率和波长，求每秒发生的受激跃迁数。</td><td>p.234</td><td>光子数率 Ṅ=P/(hc/λ)=Pλ/(hc)</td><td>受激跃迁数率≈2.5×10¹⁸ s⁻¹</td></tr><tr><td><strong>3-20</strong></td><td>解释粒子数反转，以及实现光放大的条件。</td><td>p.234</td><td>粒子数反转：高能级粒子数相对增加；N₂&gt;N₁</td><td>概念题，无数值结果</td></tr><tr><td><strong>3-24</strong></td><td>解释雪崩倍增效应的形成过程。</td><td>p.235</td><td>高反向电场、碰撞电离、二次电子空穴对</td><td>概念题，无数值结果</td></tr><tr><td><strong>3-25</strong></td><td>根据 PIN 量子效率求 1.3 μm、1.55 μm 下的响应度，并解释差异。</td><td>p.235–236</td><td>R=ηeλ/(hc)≈ηλ/1.24（A/W）</td><td>1.3 μm：R≈0.84 A/W；1.55 μm：R≈1 A/W</td></tr><tr><td><strong>3-26</strong></td><td>列举光检测过程中的噪声来源。</td><td>p.236</td><td>散粒噪声、暗电流噪声、雪崩附加噪声、热噪声</td><td>概念题，无数值结果</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="panel">
+  <span class="tag teal">第五章｜数字光纤通信系统</span>
+  <p class="small">原题：教材印刷页 121–122（本 PDF 第 131–132 页）；参考答案：教材印刷页 238–241（本 PDF 第 248–251 页）</p>
+  <div class="table-wrap"><table><thead><tr><th>题号</th><th>题目考查内容</th><th>答案页</th><th>公式/知识点</th><th>答案校验</th></tr></thead><tbody>
+  <tr><td><strong>5-2</strong></td><td>简述 SDH 特点，解释 SDH 帧中的 AU-PTR 代表什么及其作用。</td><td>p.238–239</td><td>SDH 帧结构；AU-PTR 管理单元指针</td><td>概念题：理解统一速率等级、帧结构、指针定位等特点</td></tr><tr><td><strong>5-4</strong></td><td>给定 140 Mb/s 系统的发射功率、接收灵敏度、系统余量和线路损耗，求中继距离。</td><td>p.239</td><td>Lloss=(Pt−Pr−2αc−Me)/(αf+αs+αm)</td><td>中继距离≈60 km</td></tr><tr><td><strong>5-5</strong></td><td>根据前题的线路长度、比特率和色散系数，反求多纵模激光器的 RMS 谱宽。</td><td>p.240</td><td>Ldisp=ε×10⁶/(Fb|C0|σλ)；反解 σλ</td><td>RMS 谱宽≈2.28 nm</td></tr><tr><td><strong>5-6</strong></td><td>对 565 Mb/s 单模系统分别计算损耗限制和色散限制的最大中继距离，取较小值。</td><td>p.240</td><td>Lloss；Ldisp=ε×10⁶/(Fb|C0|σλ)；Lmax=min(...)</td><td>损耗限制≈212.5 km；色散限制≈47.1 km；最终≈47.1 km</td></tr><tr><td><strong>5-7</strong></td><td>给定光纤、光源和 APD 参数，分别求 10/100 Mb/s 下损耗与色散限制距离，并画出关系。</td><td>p.240–241</td><td>光子数/比特对应接收灵敏度；Lloss；Ldisp；Lmax=min(...)</td><td>10 Mb/s：最终≈314.5 km；100 Mb/s：最终≈38.3 km</td></tr><tr><td><strong>5-8</strong></td><td>简述 PDH 和 SDH 的主要特点。</td><td>p.241</td><td>PDH/SDH 体制对比；无核心数值公式</td><td>概念题：重点掌握 SDH 标准统一、网管开销、指针和灵活组网</td></tr>
+  </tbody></table></div>
+</section>
+<h2>二、参考答案中的核心公式</h2>
+<div class="formula-grid">
+<div class="formula-card"><h3>第二章｜光纤参数与模式</h3>
+<div class="formula-line">Δ = (n₁ − n₂) / n₁</div><div class="formula-line">NA = √(n₁² − n₂²) ≈ n₁√(2Δ)</div><div class="formula-line">V = 2πaNA / λ</div><div class="formula-line">单模条件：V ≤ 2.405</div><div class="formula-line">M阶跃 ≈ V²/2；M渐变 ≈ V²/4</div><div class="formula-line">Δτmax ≈ n₁LΔ/c</div><div class="formula-line">B₃dB(MHz) = 441 / Δτ(ns)</div><div class="formula-line">α = (10/L) lg(Pᵢ/Pₒ)</div><p class="small">主要对应 2-1、2-2、2-3、2-8、2-9、2-10、2-11、2-12、2-14、2-16、2-17、2-18、2-19、2-21、2-23、2-25。</p></div>
+<div class="formula-card"><h3>第三章｜光源与探测器</h3>
+<div class="formula-line">E = hf = hc/λ</div><div class="formula-line">λ(μm) = 1.24 / Eg(eV)</div><div class="formula-line">R = ηeλ/(hc) ≈ ηλ/1.24 (A/W)</div><div class="formula-line">IAPD = GIp</div><div class="formula-line">f₃dB ≈ 0.42/τd</div><div class="formula-line">Ṅ = Pλ/(hc)</div><div class="formula-line">ηc = Pfiber/PLED = NA²/n₀²（朗伯型光源）</div><p class="small">主要对应 3-2、3-5、3-9、3-10、3-11、3-12、3-14、3-15、3-16、3-17、3-18、3-20、3-24、3-25、3-26。</p></div>
+<div class="formula-card"><h3>第五章｜中继距离设计</h3>
+<div class="formula-line">Lloss = (Pt − Pr − 2αc − Me)/(αf + αs + αm)</div><div class="formula-line">Ldisp = ε×10⁶/(Fb|C₀|σλ)</div><div class="formula-line">Lmax = min(Lloss, Ldisp)</div><div class="formula-line">σλ = ε×10⁶/(Fb|C₀|L)</div><p class="small">主要对应 5-4、5-5、5-6、5-7。5-2、5-8 为概念题，不强行套公式。</p></div>
+</div>
+<section class="panel"><h2>三、答案数值校验</h2><ul>
+<li><strong>第二章：</strong>2-1：Δ≈0.033、NA≈0.384、时延≈1.92 ns；2-14：带宽≈0.426 MHz；2-25：时延≈251 ns、RMS 展宽≈106.6 ns、带宽≈1.76 MHz。</li>
+<li><strong>第三章：</strong>3-12：光纤输出≈3.8 μW、最高调制频率≈700 MHz；3-16：带宽≈42 GHz、APD 电流≈3.74 μA、噪声电流≈1.3×10⁻⁷ A；3-25：1.3 μm 响应度≈0.84 A/W，1.55 μm≈1 A/W。</li>
+<li><strong>第五章：</strong>5-4：≈60 km；5-5：RMS 谱宽≈2.28 nm；5-6：最终距离≈47.1 km；5-7：10 Mb/s 最终≈314.5 km，100 Mb/s 最终≈38.3 km。</li>
+</ul><p class="small">校验值来自教材书末《习题与思考题答案（参考）》，用于核对过程，不替代逐步推导。</p></section>
+<section class="panel"><h2>四、后续讲题规则</h2><div class="steps"><div class="step"><strong>识别考点</strong><br><span class="small">先判断题目属于哪类题型。</span></div><div class="step"><strong>定位公式</strong><br><span class="small">说明公式来源、变量、单位和适用条件。</span></div><div class="step"><strong>推导与代入</strong><br><span class="small">讲清楚为什么选它，并逐步代入。</span></div><div class="step"><strong>总结迁移</strong><br><span class="small">提炼同类题通用步骤和易错点。</span></div></div><div class="callout warning"><strong>重点原则：</strong>参考答案中直接出现的公式优先作为考试核心公式；同一公式在多道指定题中重复出现时，提高优先级。概念题整理成能直接作答的要点。</div></section>
+<p class="source">题目来源：老师作业截图；原题和答案依据《光纤通信（第二版）》对应印刷页。题号以老师作业范围为准。</p>
+<p><a href="../index.html">← 返回复习主页</a></p></main><footer class="footer"><div class="footer-inner">光纤通信期末复习 · 老师指定考试大题清单</div></footer></body></html>
