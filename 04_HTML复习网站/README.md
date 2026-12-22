@@ -4,6 +4,7 @@
 
 - `index.html`：首页与章节总目录。
 - `exam-scope.html`：整张试卷的完整考试范围（第 1、2、3、4、5、7 章）。
+- `question-types.html`：按填空、简答、计算三种题型组织考点。
 - `chapters/chapter-XX.html`：各章目录与分节讲解。
 - `exercises/teacher-assigned.html`：老师指定的 37 道大题，只是完整范围的一部分。
 - `review/formulas.html`：公式速查。
