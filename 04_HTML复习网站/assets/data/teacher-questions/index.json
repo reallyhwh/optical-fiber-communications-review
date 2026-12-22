@@ -2615,7 +2615,8 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
-      ]
+      ],
+      "warning": "教材参考答案印刷损耗限制距离为 212.5 km；按题干逐项计入两个 1 dB 连接器、5 个 0.2 dB 接头、1 dB 色散代价、5.5 dB 系统余量及 0.1 dB/km 光纤余量，复算应为 167.5 km。色散限制仍为 47.1 km，因此最终最大中继距离仍为 47.1 km。"
     },
     "5-7": {
       "id": "5-7",
