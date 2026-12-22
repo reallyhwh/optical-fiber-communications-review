@@ -1,13 +1,1 @@
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest("[data-copy]");
-  if (!button) return;
-  const value = button.getAttribute("data-copy") || "";
-  const original = button.textContent;
-  try {
-    await navigator.clipboard.writeText(value);
-    button.textContent = "已复制";
-  } catch {
-    button.textContent = "复制失败";
-  }
-  window.setTimeout(() => { button.textContent = original; }, 1400);
-});
+(()=>{const pre="fiber-review:progress:",theme="fiber-review:theme",root=document.documentElement;try{if(localStorage.getItem(theme)==="dark")root.dataset.theme="dark"}catch(e){}const t=document.querySelector("[data-theme-toggle]");if(t)t.addEventListener("click",()=>{const v=root.dataset.theme==="dark"?"light":"dark";if(v==="dark")root.dataset.theme="dark";else delete root.dataset.theme;try{localStorage.setItem(theme,v)}catch(e){}});function count(start){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(start)&&localStorage.getItem(k)==="1")n++}}catch(e){}return n}document.querySelectorAll("[data-progress]").forEach(b=>{const k=pre+b.dataset.progress;try{b.checked=localStorage.getItem(k)==="1"}catch(e){}b.addEventListener("change",()=>{try{localStorage.setItem(k,b.checked?"1":"0")}catch(e){}refresh()})});function refresh(){const n=count(pre);document.querySelectorAll("[data-progress-done]").forEach(e=>e.textContent=n);const total=Number(document.body.dataset.progressTotal||0);document.querySelectorAll("[data-progress-fill]").forEach(e=>e.style.width=(total?Math.min(100,n/total*100):0)+"%");document.querySelectorAll("[data-progress-percent]").forEach(e=>e.textContent=(total?Math.round(n/total*100):0)+"%");document.querySelectorAll("[data-chapter-progress]").forEach(e=>{const k=e.dataset.chapterProgress,t=Number(e.dataset.chapterTotal||0),d=count(pre+k+"-"),out=e.querySelector("[data-chapter-done]");if(out)out.textContent=d+"/"+t+" 项"})}refresh()})();
