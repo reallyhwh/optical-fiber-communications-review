@@ -41,25 +41,3 @@
 `03_原始资料/01_教材/` 当前保留课堂划线扫描件、教材习题和参考答案。完整教材 PDF 尚未进入 GitHub 仓库。
 
 本仓库含课堂录音、照片和教材扫描件，请保持私有，仅用于个人复习。
-
-
-
-## GitHub Pages 部署
-
-网站目录：`04_HTML复习网站/`。
-
-部署工作流：`.github/workflows/pages.yml`。
-
-- 监听 `main` 分支中 `04_HTML复习网站/**` 的更新，自动部署。
-- 保留 `workflow_dispatch`，可在 Actions 页面手动运行。
-- 发布范围只包括 HTML 网站目录。
-
-**首次发布还需要在 GitHub 仓库设置中完成：**
-
-1. 若使用 GitHub Free，将仓库可见性改为 **Public**（私有仓库 Pages 发布需要符合对应付费计划）。
-2. 打开 Settings → Pages → Build and deployment，将 Source 设为 **GitHub Actions**。
-3. 打开 Actions → Deploy review website → Run workflow，手动运行首次部署。
-
-首次部署成功后，后续更新网站目录并推送到 `main`，会自动重新发布。
-
-当前仓库仍为 Private；本次连接已提交自动部署工作流，但没有提供修改仓库可见性和 Pages 设置的管理权限，因此这两项设置及首次手动触发仍待在 GitHub 页面完成。
