@@ -61,6 +61,17 @@
     typeMenu.after(link);
   }
 
+  const homeworkNavLink = document.querySelector(".homework-nav-link");
+  if (homeworkNavLink && !document.querySelector(".study-plan-nav-link")) {
+    const cssHref = document.querySelector('link[rel="stylesheet"]')?.getAttribute("href") || "";
+    const base = cssHref.startsWith("../") ? "../" : "";
+    const link = document.createElement("a");
+    link.className = "study-plan-nav-link";
+    link.href = base + "review/7-day-plan.html";
+    link.textContent = "7天计划";
+    homeworkNavLink.after(link);
+  }
+
   const themeToggle = document.querySelector("[data-theme-toggle]");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
