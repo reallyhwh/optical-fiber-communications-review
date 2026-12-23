@@ -83,3 +83,12 @@ html[data-theme="dark"] .scope-callout.exam-legend{
 .formula-variable-note span{display:block}
 .formula-item .formula-variable-note{margin-top:-2px}
 .exam-guide .formula-variable-note{margin:0 0 10px;padding:0 6px;text-align:left}
+
+.topic-summary{margin:16px 0 18px}
+.topic-summary-title{font-size:13px;font-weight:600;margin:0 0 7px;color:var(--ink)}
+.topic-summary-table-wrap{margin:0 0 14px}
+.topic-summary-table{min-width:560px}
+.topic-summary-table th{white-space:nowrap}
+.topic-summary-table td:first-child{min-width:132px}
+.topic-summary-table td:nth-child(2){min-width:190px}
+@media(max-width:760px){.topic-summary{margin:14px 0 18px}.topic-summary-table{font-size:12px}}
