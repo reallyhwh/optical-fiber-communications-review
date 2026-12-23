@@ -96,10 +96,15 @@ html[data-theme="dark"] .scope-callout.exam-legend{
 .unit-reference{margin:20px 0 25px;padding:2px 0 0}
 .unit-reference>h2{font-size:17px;margin:0 0 10px}
 .unit-table-wrap{margin:0 0 14px}
-.unit-table{min-width:420px}
+.unit-table{min-width:520px;table-layout:fixed}
+.unit-table .unit-col-unit{width:17%}
+.unit-table .unit-col-name{width:22%}
+.unit-table .unit-col-science{width:61%}
+.unit-table th,.unit-table td{padding:9px 18px}
 .unit-table th{white-space:nowrap}
-.unit-table td:first-child{width:18%;font-family:"Cambria Math","Times New Roman",serif}
+.unit-table td:first-child{font-family:"Cambria Math","Times New Roman",serif}
 .unit-table td:last-child{font-family:"Cambria Math","Times New Roman",serif}
+@media(max-width:560px){.unit-table th,.unit-table td{padding:8px 14px}}
 .unit-memory-title{font-size:14px;margin:15px 0 9px}
 .unit-conversions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;margin:10px 0 0}
 .unit-conversion{border:1px solid var(--ink);padding:7px 10px;font:16px/1.6 "Cambria Math","Times New Roman",serif;white-space:nowrap}
