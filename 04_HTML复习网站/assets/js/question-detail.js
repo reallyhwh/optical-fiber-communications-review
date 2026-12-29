@@ -42,12 +42,12 @@
     imageLink.href = scanPath;
     imageLink.target = "_blank";
     imageLink.rel = "noopener";
-    imageLink.textContent = "打开高清原图";
+    imageLink.textContent = "原图";
     const pdfLink = document.createElement("a");
     pdfLink.href = pdfPath;
     pdfLink.target = "_blank";
     pdfLink.rel = "noopener";
-    pdfLink.textContent = "打开对应教材 PDF";
+    pdfLink.textContent = "PDF";
     $(linkId).replaceChildren(imageLink, document.createTextNode(" · "), pdfLink);
 
     const retry = document.createElement("button");
@@ -82,6 +82,58 @@
     });
     retry.addEventListener("click", () => start(scanPath + "?retry=" + Date.now()));
     start(scanPath);
+  };
+
+
+  // Preserve the existing solution wording. Titles and emphasis are presentation only.
+  const numericResult = /(?:≈|=|约(?:为)?)\s*[−–+-]?\d+(?:\.\d+)?(?:\s*×\s*10(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+|\^\(?[−-]?\d+\)?))?(?:\s*(?:MHz·km|GHz|MHz|kHz|Hz|Mb\/s|Gb\/s|dB\/km|dBm|dB|μm|µm|nm|km|μW|µW|mW|W|μA|µA|nA|mA|A²|A\/W|A|eV|J|μs|µs|ns|ps|s|个\/s|m|%|°))?/g;
+  const appendEmphasis = (el, text) => {
+    // Highlight the last numerical relation of a clause, not every intermediate number.
+    const clauses = text.split("，");
+    clauses.forEach((clause, i) => {
+      if (i) el.appendChild(document.createTextNode("，"));
+      const matches = Array.from(clause.matchAll(numericResult));
+      const match = matches[matches.length - 1];
+      if (!match) { el.appendChild(document.createTextNode(clause)); return; }
+      const offset = match.index;
+      el.appendChild(document.createTextNode(clause.slice(0, offset)));
+      const result = document.createElement("strong");
+      result.className = "step-result";
+      result.textContent = match[0];
+      el.append(result, document.createTextNode(clause.slice(offset + match[0].length)));
+    });
+  };
+
+  const renderSolutionSteps = (container, data) => {
+    container.replaceChildren();
+    (data.steps || []).forEach((text, i) => {
+      const li = document.createElement("li");
+      const heading = document.createElement("h3");
+      heading.className = "step-heading";
+      heading.textContent = (data.stepTitles || [])[i] || "解题步骤";
+      li.appendChild(heading);
+      // Keep full stops and semicolons; use separate lines rather than dense paragraphs.
+      const chunks = text.match(/[^。；]+[。；]?|[。；]/g) || [text];
+      chunks.forEach((chunk) => {
+        const colon = chunk.indexOf("：");
+        const hasMath = /[=≈≤≥√∝]/.test(chunk);
+        const prosePrefix = colon > 0 && colon < 30 && hasMath;
+        const prefix = prosePrefix ? chunk.slice(0, colon + 1) : "";
+        const body = prosePrefix ? chunk.slice(colon + 1) : chunk;
+        if (prefix) {
+          const p = document.createElement("p");
+          p.className = "step-detail";
+          p.textContent = prefix;
+          li.appendChild(p);
+        }
+        const p = document.createElement("p");
+        const mostlyMath = hasMath && ((body.match(/[\u3400-\u9fff]/g) || []).length < 18);
+        p.className = mostlyMath ? "step-equation" : "step-detail";
+        appendEmphasis(p, body);
+        li.appendChild(p);
+      });
+      container.appendChild(li);
+    });
   };
 
   const addListLinks = (container, items) => {
@@ -127,10 +179,6 @@
       document.title = data.id + "｜" + data.title + "｜光纤通信期末复习";
       $("question-title").textContent = data.id + "｜" + data.title;
       $("question-meta").textContent = data.chapter + " · " + data.type;
-      $("question-scope").textContent = data.scope;
-      $("question-pages").textContent = "原题 " + data.questionSource.bookPage + " · 答案 " + data.answerSource.bookPage;
-      $("question-summary").textContent = data.questionSummary;
-      $("question-givens").textContent = "阅读提示：" + data.givens.join(" ");
 
       renderSource("question-pdf", "question-pdf-link", data.questionSource, id, "question");
       addTextItems($("known-list"), data.givens);
@@ -152,14 +200,14 @@
         const note = document.createElement("p");
         note.className = "formula-note";
         note.textContent = formula.note;
-        item.append(name, line, note);
+        item.append(name, line);
+        if (formula.note && formula.note.trim()) item.appendChild(note);
         $("formula-list").appendChild(item);
         });
       }
 
-      $("answer-source-label").textContent = data.answerSource.title + " · " + data.answerSource.bookPage;
       renderSource("answer-pdf", "answer-pdf-link", data.answerSource, id, "answer");
-      addTextItems($("solution-steps"), data.steps);
+      renderSolutionSteps($("solution-steps"), data);
 
       const warningBox = $("question-warning");
       if (warningBox) {
@@ -199,6 +247,7 @@
       }
     } catch (error) {
       $("question-title").textContent = "题目资料暂不可用";
+      $("question-summary").hidden = false;
       $("question-summary").textContent = error.message || "请返回题目目录。";
     }
     loadApp();

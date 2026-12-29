@@ -118,7 +118,14 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案的印刷数值为 LP₁₁=11.28 μm、LP₀₂=7.084 μm、LP₁₂=4.918 μm、V=27.14、N=368.29；这些结果与题给 n₂=1.485 不一致，反而接近使用 n₂≈1.49 的结果。按题给条件复算应采用本页标注的数值，考试前建议向老师确认。"
+      "warning": "教材参考答案的印刷数值为 LP₁₁=11.28 μm、LP₀₂=7.084 μm、LP₁₂=4.918 μm、V=27.14、N=368.29；这些结果与题给 n₂=1.485 不一致，反而接近使用 n₂≈1.49 的结果。按题给条件复算应采用本页标注的数值，考试前建议向老师确认。",
+      "stepTitles": [
+        "求包层折射率",
+        "求数值孔径",
+        "求各模式截止波长",
+        "求归一化频率 V",
+        "求模式数 N"
+      ]
     },
     "2-3": {
       "id": "2-3",
@@ -198,6 +205,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "第（1）问：求包层折射率",
+        "求最大芯半径",
+        "第（2）问：反求 NA 上限",
+        "求最大相对折射率差"
       ]
     },
     "2-8": {
@@ -271,6 +284,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求数值孔径",
+        "求水中最大接收角",
+        "确定空气中的 NA"
       ]
     },
     "2-9": {
@@ -363,6 +381,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "原光纤：求 NA",
+        "原光纤：求最大时延差",
+        "裸光纤：求 NA",
+        "裸光纤：求最大时延差"
       ]
     },
     "2-10": {
@@ -441,7 +465,13 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案给出 0.85 μm 时 2.164 μm，但后两项印刷为 1.31 μm 时 2.164 μm、1.55 μm 时 3.36 μm；按同一公式复算应约为 3.34 μm、3.96 μm，原答案后两项存在数值不一致。"
+      "warning": "教材参考答案给出 0.85 μm 时 2.164 μm，但后两项印刷为 1.31 μm 时 2.164 μm、1.55 μm 时 3.36 μm；按同一公式复算应约为 3.34 μm、3.96 μm，原答案后两项存在数值不一致。",
+      "stepTitles": [
+        "求数值孔径",
+        "0.85 μm 下的最大半径",
+        "1.31 μm 下的最大半径",
+        "1.55 μm 下的最大半径"
+      ]
     },
     "2-11": {
       "id": "2-11",
@@ -528,6 +558,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求包层折射率与 NA",
+        "0.85 μm 下的模式数",
+        "1.31 μm 下的模式数",
+        "比较波长与模式数"
       ]
     },
     "2-12": {
@@ -606,7 +642,12 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案印刷结果为 9.53 μm；按题给 n₁=1.4258、n₂=1.4205 和 λ_min=1.30 μm 复算约为 8.10 μm，公式与印刷数值不一致，建议向老师确认。"
+      "warning": "教材参考答案印刷结果为 9.53 μm；按题给 n₁=1.4258、n₂=1.4205 和 λ_min=1.30 μm 复算约为 8.10 μm，公式与印刷数值不一致，建议向老师确认。",
+      "stepTitles": [
+        "求数值孔径",
+        "选择限制更严格的波长",
+        "求最大芯径"
+      ]
     },
     "2-14": {
       "id": "2-14",
@@ -678,6 +719,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "统一单位",
+        "求模式时延差",
+        "求 3 dB 带宽"
       ]
     },
     "2-16": {
@@ -750,6 +796,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求数值孔径",
+        "求最大入射角"
       ]
     },
     "2-17": {
@@ -821,6 +871,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求相对折射率差",
+        "求数值孔径"
       ]
     },
     "2-18": {
@@ -898,6 +952,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求包层折射率",
+        "求归一化频率",
+        "求模式数"
       ]
     },
     "2-19": {
@@ -987,7 +1046,14 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案把计算得到的 a≈30 μm 直接作为“纤芯直径”写出；按符号定义 a 是半径，因此题目所问直径应约为 60 μm。后续模式数计算使用的 a=30 μm，实际按半径处理。"
+      "warning": "教材参考答案把计算得到的 a≈30 μm 直接作为“纤芯直径”写出；按符号定义 a 是半径，因此题目所问直径应约为 60 μm。后续模式数计算使用的 a=30 μm，实际按半径处理。",
+      "stepTitles": [
+        "由模式数反求 V",
+        "求纤芯半径",
+        "换算纤芯直径",
+        "1310 nm 下的模式数",
+        "1550 nm 下的模式数"
+      ]
     },
     "2-21": {
       "id": "2-21",
@@ -1065,6 +1131,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "第（1）问：求包层折射率",
+        "求最大芯半径",
+        "第（2）问：反求最大折射率差"
       ]
     },
     "2-23": {
@@ -1147,6 +1218,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "1300 nm · 8 km",
+        "1300 nm · 20 km",
+        "1550 nm · 8 km",
+        "1550 nm · 20 km"
       ]
     },
     "2-25": {
@@ -1245,6 +1322,13 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求包层折射率",
+        "求最大模式时延差",
+        "求 RMS 脉冲展宽",
+        "求带宽",
+        "求带宽距离积"
       ]
     },
     "3-2": {
@@ -1323,6 +1407,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "将禁带宽度换算为焦耳",
+        "求辐射频率",
+        "求发射波长"
       ]
     },
     "3-5": {
@@ -1394,6 +1483,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "光子的能量",
+        "1 MHz 无线电波能量",
+        "1000 MHz 无线电波能量"
       ]
     },
     "3-9": {
@@ -1460,6 +1554,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "GaAs 发射波长",
+        "InGaAsP 发射波长"
       ]
     },
     "3-10": {
@@ -1548,7 +1646,13 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "第（1）问未单独给出横向模数，当前按最低横向模式 m=s=1 计算 q。第（2）问按完整箱式模式方程计算相邻整数 q=910、911 的波长差约 1.390 nm；常用近似式给出约 1.408 nm，而教材参考答案印刷约 1.45 nm。详情页保留教材扫描，不将不同近似口径混为同一个数值。"
+      "warning": "第（1）问未单独给出横向模数，当前按最低横向模式 m=s=1 计算 q。第（2）问按完整箱式模式方程计算相邻整数 q=910、911 的波长差约 1.390 nm；常用近似式给出约 1.408 nm，而教材参考答案印刷约 1.45 nm。详情页保留教材扫描，不将不同近似口径混为同一个数值。",
+      "stepTitles": [
+        "确定横向模式条件",
+        "求纵模序号",
+        "求相邻纵模波长间隔",
+        "比较近似式与教材值"
+      ]
     },
     "3-11": {
       "id": "3-11",
@@ -1621,6 +1725,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求最小禁带宽度",
+        "求最大禁带宽度",
+        "求发射波长范围"
       ]
     },
     "3-12": {
@@ -1703,6 +1812,13 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "读取 LED 发光功率",
+        "求入纤功率",
+        "求光纤输出功率",
+        "求有效载流子寿命",
+        "求最高调制频率"
       ]
     },
     "3-14": {
@@ -1792,7 +1908,12 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案印刷耦合功率为 1.286×10⁻⁸ W；按题给 B 的单位 W/(cm²·sr) 和 a=25 μm=2.5×10⁻³ cm 代入同一公式，结果为约 1.286×10⁻⁴ W，存在 10⁴ 倍差异，疑似单位换算错误。"
+      "warning": "教材参考答案印刷耦合功率为 1.286×10⁻⁸ W；按题给 B 的单位 W/(cm²·sr) 和 a=25 μm=2.5×10⁻³ cm 代入同一公式，结果为约 1.286×10⁻⁴ W，存在 10⁴ 倍差异，疑似单位换算错误。",
+      "stepTitles": [
+        "求数值孔径平方与耦合效率",
+        "求耦合功率",
+        "证明正比关系"
+      ]
     },
     "3-15": {
       "id": "3-15",
@@ -1875,6 +1996,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求量子效率",
+        "求输出光电流",
+        "求截止波长"
       ]
     },
     "3-16": {
@@ -1967,7 +2093,14 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "总噪声计算所需的暗电流、附加噪声指数、负载电阻和温度并未全部写在题干中；本题按教材表 3.4 取 I_d=15 nA、x=0.5、R_L=1 kΩ、T=300 K、F=1。考试时若题目未提供或未允许引用该表，应先确认参数口径。"
+      "warning": "总噪声计算所需的暗电流、附加噪声指数、负载电阻和温度并未全部写在题干中；本题按教材表 3.4 取 I_d=15 nA、x=0.5、R_L=1 kΩ、T=300 K、F=1。考试时若题目未提供或未允许引用该表，应先确认参数口径。",
+      "stepTitles": [
+        "求 3 dB 带宽",
+        "求倍增前光生电流",
+        "求 APD 输出电流",
+        "确定噪声计算参数",
+        "求总均方根噪声电流"
+      ]
     },
     "3-17": {
       "id": "3-17",
@@ -2033,6 +2166,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "代入量子效率公式",
+        "求量子效率"
       ]
     },
     "3-18": {
@@ -2104,6 +2241,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求单个光子的能量",
+        "确定每秒输出能量",
+        "求每秒光子数"
       ]
     },
     "3-20": {
@@ -2161,6 +2303,11 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "正常热平衡",
+        "粒子数反转",
+        "实现光放大的条件"
       ]
     },
     "3-24": {
@@ -2218,6 +2365,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "形成高电场区",
+        "载流子加速",
+        "发生碰撞电离",
+        "形成链式倍增"
       ]
     },
     "3-25": {
@@ -2287,6 +2440,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "确定量子效率",
+        "1.3 μm 下的响应度",
+        "1.55 μm 下的响应度",
+        "比较响应度"
       ]
     },
     "3-26": {
@@ -2344,6 +2503,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "散粒噪声",
+        "雪崩附加噪声",
+        "热噪声",
+        "有光与无光时的噪声"
       ]
     },
     "5-2": {
@@ -2403,6 +2568,13 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "统一速率与接口",
+        "光接口标准化",
+        "运行维护与管理",
+        "同步复用与网络调度",
+        "AU-PTR 的含义及作用"
       ]
     },
     "5-4": {
@@ -2468,6 +2640,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "求可用功率预算",
+        "计算连接器损耗",
+        "计算分子与分母",
+        "求最大中继距离"
       ]
     },
     "5-5": {
@@ -2535,6 +2713,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "确定色散公式参数",
+        "反求 RMS 谱宽"
       ]
     },
     "5-6": {
@@ -2639,7 +2821,15 @@
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
       ],
-      "warning": "教材参考答案印刷损耗限制距离为 212.5 km；按题干逐项计入两个 1 dB 连接器、5 个 0.2 dB 接头、1 dB 色散代价、5.5 dB 系统余量及 0.1 dB/km 光纤余量，复算应为 167.5 km。色散限制仍为 47.1 km，因此最终最大中继距离仍为 47.1 km。"
+      "warning": "教材参考答案印刷损耗限制距离为 212.5 km；按题干逐项计入两个 1 dB 连接器、5 个 0.2 dB 接头、1 dB 色散代价、5.5 dB 系统余量及 0.1 dB/km 光纤余量，复算应为 167.5 km。色散限制仍为 47.1 km，因此最终最大中继距离仍为 47.1 km。",
+      "stepTitles": [
+        "求接收功率预算",
+        "计算固定损耗与系统余量",
+        "计算单位长度损耗",
+        "求损耗限制距离",
+        "求线路码率与色散限制距离",
+        "确定实际最大中继距离"
+      ]
     },
     "5-7": {
       "id": "5-7",
@@ -2743,6 +2933,12 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "确定接收灵敏度与余量",
+        "10 Mb/s 下的中继距离",
+        "100 Mb/s 下的中继距离",
+        "绘制距离关系曲线"
       ]
     },
     "5-8": {
@@ -2803,6 +2999,10 @@
           "label": "老师指定题目清单",
           "url": "https://github.com/reallyhwh/optical-fiber-communications-review/blob/main/01_%E8%80%83%E8%AF%95%E5%AF%BC%E8%88%AA/05_%E8%80%81%E5%B8%88%E6%8C%87%E5%AE%9A%E8%80%83%E8%AF%95%E5%A4%A7%E9%A2%98%E6%B8%85%E5%8D%95.md"
         }
+      ],
+      "stepTitles": [
+        "PDH 的主要特点",
+        "SDH 的主要特点"
       ]
     }
   }

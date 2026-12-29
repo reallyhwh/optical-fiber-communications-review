@@ -32,9 +32,40 @@
 .scan-status{padding:10px 4px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .scan-retry{margin:0 0 8px;padding:7px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--paper);font:inherit;font-size:13px;cursor:pointer}
 @media(max-width:760px){.question-scan{padding:4px}.pdf-fallback{line-height:1.8}}
+
+/* Detail pages: readable text, restrained emphasis and structured solution steps. */
+.question-detail-page .article-head{padding-bottom:16px}
+.question-detail-page .article-head h1{line-height:1.55}
+.question-detail-page .lesson{padding-top:22px;padding-bottom:22px}
+.question-detail-page .lesson h2{margin-bottom:15px}
+.question-detail-page .two-col li,.question-detail-page #pitfalls-list li{font-size:15px;line-height:1.85}
+.question-detail-page .formula-item .formula-name{font-size:15px;font-weight:650}
+.question-detail-page .formula-item .formula-note{font-size:14px;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.question-detail-page .pdf-fallback{font-size:13px;text-align:right;margin:3px 0 7px}
+.question-detail-page .pdf-fallback a{display:inline-block;padding:4px 0}
+.question-detail-page .step-list{list-style:none;counter-reset:solution-step;padding:0;margin:6px 0 18px}
+.question-detail-page .step-list>li{position:relative;counter-increment:solution-step;margin:0;padding:17px 0 17px 48px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.85;min-width:0}
+.question-detail-page .step-list>li::before{content:counter(solution-step,decimal-leading-zero);position:absolute;left:0;top:18px;color:var(--accent);font:600 16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.question-detail-page .step-list>li:last-child{border-bottom:0}
+.step-heading{font-size:16px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 7px}
+.step-detail{margin:5px 0;color:var(--ink);overflow-wrap:anywhere}
+.step-equation{font-family:"Cambria Math","Times New Roman","Songti SC",serif;font-size:17px;line-height:1.9;letter-spacing:.01em;margin:7px 0;padding:8px 12px;background:var(--soft);border-left:2px solid var(--line);overflow-wrap:anywhere}
+.step-result{color:var(--accent);font-weight:700}
+.question-detail-page #question-warning{font-size:14px;line-height:1.8}
+.question-detail-page .answer-check span{font-size:14px;line-height:1.6}
+.question-detail-page .progress-item,.question-detail-page .progress-help{font-size:14px;color:var(--ink);line-height:1.7}
+.question-detail-page .section-end h3,.question-references summary{font-size:15px;font-weight:600;color:var(--ink)}
+.question-references summary{cursor:pointer}
+.question-references .ref-list li{font-size:13px;line-height:1.75;color:var(--ink)}
+@media(max-width:640px){
+  .question-detail-page .step-list>li{padding-left:35px;padding-top:14px;padding-bottom:14px}
+  .question-detail-page .step-list>li::before{top:15px;font-size:14px}
+  .step-equation{font-size:16px;padding:7px 9px}
+  .question-detail-page .formula-item .formula-note{font-size:14px}
+}
 </style>
 </head>
-<body data-progress-total="2">
+<body class="question-detail-page" data-progress-total="2">
 <header class="site-nav"><nav class="nav-inner">
 <a class="brand" href="../index.html">光纤通信复习</a>
 <a href="../index.html">首页</a><a href="../exam-scope.html">考试范围</a>
@@ -47,16 +78,12 @@
 <main class="article-wrap">
 <div class="breadcrumb"><a href="../index.html">首页</a> / <a href="teacher-assigned.html">重点大题</a> / 题目详情</div>
 <header class="article-head">
-<div class="eyebrow">TEACHER ASSIGNED QUESTION · 37 道指定大题逐题学习</div>
 <h1 id="question-title">正在加载题目…</h1>
 <p class="article-lead" id="question-meta">第二章｜光纤和光缆 · 计算题</p>
-<div class="article-meta"><span id="question-scope">老师指定的 37 道大题之一</span><span id="question-pages"></span></div>
 </header>
-<div class="notice"><b>题源说明：</b>题目和参考答案直接展示教材扫描原页，避免手工转录造成题干、数字或符号错误。辅助讲解单独整理，不替代教材原版答案。</div>
 <section class="lesson">
 <h2>01｜教材原题</h2>
-<p id="question-summary"></p>
-<div id="question-givens" class="example"></div>
+<p id="question-summary" role="alert" hidden></p>
 <div id="question-pdf"></div>
 <p class="pdf-fallback" id="question-pdf-link"></p>
 </section>
@@ -66,12 +93,10 @@
 </section>
 <section class="lesson">
 <h2>03｜涉及公式</h2>
-<p class="small muted">每个公式以所求变量命名，便于识别和记忆。</p>
 <div class="formula-list" id="formula-list"></div>
 </section>
 <section class="lesson">
 <h2>04｜教材参考答案</h2>
-<p class="small muted" id="answer-source-label"></p>
 <div id="answer-pdf"></div>
 <p class="pdf-fallback" id="answer-pdf-link"></p>
 </section>
@@ -82,7 +107,6 @@
 </section>
 <section class="lesson">
 <h2>06｜答案核对</h2>
-<p class="small muted">以下为仓库核对文档记录的参考数值，用于检查计算结果；最终以教材参考答案原页为准。</p>
 <div class="answer-checks" id="answer-checks"></div>
 </section>
 <section class="lesson">
@@ -90,15 +114,15 @@
 <ul id="pitfalls-list"></ul>
 </section>
 <section class="section-end">
-<div><h3>个人学习进度</h3><p class="small muted" data-progress-help>登录后勾选，自动保存到个人账号。</p>
+<div><h3>个人学习进度</h3><p class="progress-help" data-progress-help>登录后勾选，自动保存到个人账号。</p>
 <div class="progress-items">
 <label class="progress-item"><input type="checkbox" data-progress="teacher-q-2-1-understood"><span>已经理解题目、公式和解题过程</span></label>
 <label class="progress-item"><input type="checkbox" data-progress="teacher-q-2-1-solved"><span>不看答案，能够独立完成本题</span></label>
 </div></div>
-<div><h3>参考资料</h3><ul class="ref-list" id="references-list"></ul></div>
+<details class="question-references"><summary>参考资料</summary><ul class="ref-list" id="references-list"></ul></details>
 </section>
 <div class="question-actions"><a href="teacher-assigned.html">← 返回 37 道大题目录</a><a id="chapter-link" href="../chapters/chapter-02.html">查看本章知识</a></div>
 </main>
 <footer class="site-footer"><span>光纤通信期末复习 · 逐题学习</span><a href="teacher-assigned.html">返回题目目录 ↑</a></footer>
-<script defer src="../assets/js/question-detail.js?v=20261229-static-scan"></script>
+<script defer src="../assets/js/question-detail.js?v=20261229-clean-steps"></script>
 </body></html>
