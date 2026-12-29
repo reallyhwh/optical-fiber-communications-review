@@ -102,3 +102,80 @@ html[data-theme="dark"] .scope-callout.exam-legend{
 .unit-table td:first-child{font-family:"Cambria Math","Times New Roman",serif}
 .unit-table td:last-child{font-family:"Cambria Math","Times New Roman",serif}
 @media(max-width:560px){.unit-table th,.unit-table td{padding:8px 12px}}
+
+/* Chapter reading layout — scoped so other review modules keep their existing design. */
+.chapter-reading{width:min(860px,calc(100% - 40px));--chapter-orange:#a65d32;--chapter-highlight:#fcf7f1}
+.chapter-reading .article-head{padding-bottom:14px}
+.chapter-reading .article-head h1{font-size:32px;line-height:1.35}
+.chapter-reading .article-lead{font-size:15px;color:var(--ink)}
+.chapter-reading .eyebrow,.chapter-reading .breadcrumb{font-size:13px;color:var(--muted)}
+.chapter-reading .scope-callout{font-size:14px;padding:10px 14px;margin:16px 0}
+.chapter-reading .toc{padding:12px 0 20px}
+.chapter-reading .toc h2{font-size:17px}
+.chapter-reading .toc a{font-size:15px;padding:6px 0}
+.chapter-reading .toc a span{font-size:13px;color:var(--muted)}
+.chapter-reading .chapter-question-link{font-size:14px;margin:12px 0}
+.chapter-reading .lesson{padding:12px 0 32px}
+.chapter-reading .lesson h2{font-size:25px;font-weight:700;line-height:1.5;gap:12px;margin:30px 0 12px}
+.chapter-reading .section-index{font-size:15px;min-width:22px;color:var(--muted)}
+.chapter-reading .lesson:has(>.scope-tag.is-linked)>h2 .section-index{color:var(--chapter-orange)}
+.chapter-reading .lesson-body{font-size:16px;line-height:1.8}
+.chapter-reading .scope-tag{font-size:13px;padding:3px 9px;margin-bottom:14px}
+.chapter-reading .scope-tag.is-linked{color:var(--chapter-orange);background:var(--chapter-highlight);border-left-color:var(--chapter-orange)}
+.chapter-reading .diagram{margin:16px 0;padding:9px 0;border:0}
+.chapter-reading .diagram figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.chapter-reading .exam-guide{border:0;background:none;padding:0;margin:20px 0 24px}
+.chapter-reading .chapter-goal{font-size:15px;color:var(--ink);margin:8px 0 18px}
+.chapter-reading .chapter-subhead{font-size:18px;font-weight:700;line-height:1.5;color:var(--ink);margin:24px 0 12px;padding:0 0 7px;border-bottom:1px solid var(--line)}
+.chapter-reading .exam-guide .chapter-subhead{color:var(--ink)}
+.chapter-reading .table-wrap{margin:10px 0 16px}
+.chapter-reading table,.chapter-reading .exam-guide table{font-size:15px;line-height:1.7}
+.chapter-reading th{background:var(--soft);color:var(--ink)}
+.chapter-reading .exam-guide th{background:var(--soft);color:var(--ink)}
+.chapter-reading th,.chapter-reading td{padding:10px 12px}
+.chapter-reading .formula-list{background:none;border:0;padding:0;margin:10px 0 16px;display:grid;gap:0}
+.chapter-reading .formula-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:16px;align-items:center;background:var(--soft);padding:14px 18px;margin:0;border:0;border-bottom:1px solid var(--line)}
+.chapter-reading .formula-item:first-child{border-top:2px solid var(--chapter-orange);border-radius:5px 5px 0 0}
+.chapter-reading .formula-item:last-child{border-radius:0 0 5px 5px;border-bottom:0}
+.chapter-reading .formula-item+.formula-item{margin:0;padding:14px 18px;border-top:0}
+.chapter-reading .formula-name{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--ink);margin:0 0 7px}
+.chapter-reading .formula-item .formula-line{font-size:20px;line-height:1.8;color:var(--ink);margin:0;padding:6px 2px;min-width:0}
+.chapter-reading .formula-variable-note{font-size:14px;color:var(--ink);line-height:1.65;text-align:left;padding:0 0 0 13px;margin:0;border-left:1px solid var(--line)}
+.chapter-reading .formula-variable-note span{display:block;margin:1px 0}
+.chapter-reading .formula-note{font-size:14px;color:var(--ink);text-align:left;margin:8px 0}
+.chapter-reading .chapter-keypoint,.chapter-reading .note{font-size:15px;line-height:1.75;color:var(--ink);background:var(--chapter-highlight);border-left:3px solid var(--chapter-orange);padding:9px 13px;margin:12px 0}
+.chapter-reading .exam-guide .guide-steps{margin:8px 0 18px;padding-left:24px}
+.chapter-reading .exam-guide .guide-steps li{font-size:16px;line-height:1.75;padding:3px 0;margin:4px 0}
+.chapter-reading .guide-steps li::marker{color:var(--chapter-orange);font-weight:700}
+.chapter-reading .example{background:var(--paper);padding:16px 18px;margin:15px 0;border:1px solid var(--line);border-radius:5px}
+.chapter-reading .example.worked-example{background:var(--paper);border-color:var(--line)}
+.chapter-reading .chapter-question-title,.chapter-reading .example .example-heading b,.chapter-reading .example>b{font-size:17px;color:var(--ink);font-weight:700;line-height:1.55;margin:0 0 10px}
+.chapter-reading .worked-example .chapter-question-title{color:var(--chapter-orange)}
+.chapter-reading .example .question-statement{font-size:16px;color:var(--ink);background:var(--soft);border:0;padding:10px 12px;line-height:1.8}
+.chapter-reading .example .solution-title{font-size:16px;color:var(--ink);margin:16px 0 8px}
+.chapter-reading .example .solution-list{font-size:16px;line-height:1.8}
+.chapter-reading .example .example-kind{font-size:13px;background:var(--soft);color:var(--ink);padding:2px 6px}
+.chapter-reading .chapter-source{margin:10px 0 0;padding:6px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.chapter-reading .chapter-source summary,.chapter-reading .chapter-references summary{cursor:pointer;color:var(--link);font-size:14px;line-height:1.7}
+.chapter-reading .example .example-source{font-size:14px;color:var(--ink);line-height:1.7;overflow-wrap:anywhere}
+.chapter-reading .section-end{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:18px;margin-top:22px;padding-top:14px}
+.chapter-reading .section-end h3{font-size:15px;color:var(--ink)}
+.chapter-reading .progress-item{font-size:14px;line-height:1.6;color:var(--ink)}
+.chapter-reading .chapter-references[open]{max-width:320px}
+.chapter-reading .ref-list li{font-size:14px;line-height:1.65;color:var(--ink)}
+.chapter-reading .timeline span{font-size:14px;color:var(--ink)}
+.chapter-reading .example .practice-answer summary{font-size:14px}
+html[data-theme="dark"] .chapter-reading{--chapter-orange:#e1aa79;--chapter-highlight:#30271f}
+html[data-theme="dark"] .chapter-reading .example.worked-example,html[data-theme="dark"] .chapter-reading .exam-guide{background:transparent}
+@media(max-width:640px){
+ .chapter-reading{width:calc(100% - 28px)}
+ .chapter-reading .article-head h1{font-size:27px}
+ .chapter-reading .lesson h2{font-size:22px}
+ .chapter-reading .formula-item,.chapter-reading .formula-item+.formula-item{grid-template-columns:minmax(0,1fr);padding:12px}
+ .chapter-reading .formula-item .formula-line{font-size:18px}
+ .chapter-reading .formula-variable-note{border-left:0;border-top:1px dashed var(--line);padding:8px 0 0;margin-top:4px}
+ .chapter-reading .section-end{grid-template-columns:1fr}
+ .chapter-reading .example{padding:13px}
+ .chapter-reading table,.chapter-reading .exam-guide table{font-size:14px}
+ .chapter-reading td,.chapter-reading th{padding:8px}
+}
