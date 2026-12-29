@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1.05}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
 .question-scan{margin:14px 0;padding:12px;background:#f3f3f3;border:1px solid var(--line);border-radius:5px;text-align:center}.question-scan img{display:block;width:100%;height:auto;max-width:100%;margin:0 auto;background:#fff}.formula-list{background:transparent;border-left:0;padding:0}.formula-item{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);column-gap:22px;align-items:center;margin:0;padding:17px 8px;border-bottom:1px solid var(--line)}.formula-item .formula-name{grid-column:1;grid-row:1;margin:0;text-align:left;font-size:14px;color:var(--ink)}.formula-item .formula-line{grid-column:2;grid-row:1;margin:0;padding:2px 4px;text-align:left;font-size:20px}.formula-item .formula-note{grid-column:2;grid-row:2;text-align:left;margin:4px 0 0;font-size:12px}.formula-item+.formula-item{border-top:0;padding-top:17px;margin-top:0}@media(max-width:640px){.formula-item{grid-template-columns:1fr;gap:5px}.formula-item .formula-name,.formula-item .formula-line,.formula-item .formula-note{grid-column:1;grid-row:auto}.formula-item .formula-line{font-size:18px}}\n.pdf-render{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#f3f3f3;margin:14px 0}
 .pdf-render-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -24,6 +24,14 @@
 .question-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .question-actions a{display:inline-block;border:1px solid var(--line);padding:7px 13px;border-radius:4px;font-size:12px}
 @media(max-width:640px){.pdf-render-canvas-wrap{padding:6px}.answer-checks{grid-template-columns:1fr}.answer-check{text-align:left}.answer-check b{display:inline;margin-left:10px}}
+
+.question-scan{padding:8px;overflow:hidden;background:var(--soft)}
+.question-scan img{display:block;width:100%;height:auto;object-fit:contain}
+.question-scan .scan-image-link{display:block}
+.question-scan .scan-image-link[hidden],.question-scan .scan-status[hidden]{display:none}
+.scan-status{padding:10px 4px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.scan-retry{margin:0 0 8px;padding:7px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--paper);font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:760px){.question-scan{padding:4px}.pdf-fallback{line-height:1.8}}
 </style>
 </head>
 <body data-progress-total="2">
@@ -92,5 +100,5 @@
 <div class="question-actions"><a href="teacher-assigned.html">← 返回 37 道大题目录</a><a id="chapter-link" href="../chapters/chapter-02.html">查看本章知识</a></div>
 </main>
 <footer class="site-footer"><span>光纤通信期末复习 · 逐题学习</span><a href="teacher-assigned.html">返回题目目录 ↑</a></footer>
-<script defer src="../assets/js/question-detail.js"></script>
+<script defer src="../assets/js/question-detail.js?v=20261229-static-scan"></script>
 </body></html>
